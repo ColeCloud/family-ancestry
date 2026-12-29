@@ -51,7 +51,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .who .v span{display:block}
 .who.long .v span{display:inline}.who.long .v span:not(:last-child)::after{content:". "}
 .who .t{margin-top:7px}
-.who .f{margin-top:7px}
+.who .f{margin-block:7px}
 .fan g[role=button]{cursor:pointer;outline:none}
 .fan text{font-family:Alegreya,"Gill Sans",sans-serif;fill:var(--ink);pointer-events:none;text-anchor:middle}
 .fan .s{transition:fill .18s}
@@ -67,6 +67,10 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='64'%3E%3Cpath fill='%23146086' d='M0 18C0 6 10 0 18 0s18 6 18 18C36 6 46 0 54 0s18 6 18 18v46H0z'/%3E%3C/svg%3E") 18px 100%/72px 64px repeat-x}
 .ship{position:absolute;z-index:1;pointer-events:none;overflow:visible}
 @media(prefers-reduced-motion:no-preference){.ship g{animation:bob 6s ease-in-out infinite alternate;transform-origin:110px 180px}
+
+.moon a,.moon circle.tw{animation:twinkle 2.6s ease-in-out infinite alternate}.moon .tw:nth-child(5n){animation-duration:4s}.moon a:nth-of-type(2){animation-delay:-1.7s}.moon a:nth-of-type(3){animation-delay:-.8s}
+.cloud a{animation:drift 6s ease-in-out infinite alternate}.cloud a:nth-of-type(3n){animation-delay:-2s}.cloud a:nth-of-type(3n+1){animation-delay:-4s}
+@keyframes twinkle{to{opacity:.3}}@keyframes drift{to{transform:translate(max(5px,.7vw),max(-8px,-.5vw))}}
 @keyframes bob{from{transform:rotate(-1.6deg)}to{transform:rotate(1.4deg) translateY(3px)}}}
 .pick-side{display:none}
 
@@ -236,7 +240,7 @@ const REL=['','Father','Grandfather','Great-grandfather','2x-great-grandfather',
 const gen=n=>31-Math.clz32(n), sideOf=n=>{while(n>3)n>>=1;return n===2?'p':'c'};
 const sel={p:32,c:12}, narrow=matchMedia('(max-width:999px)');
 const f=x=>x.toFixed(1);
-let wrap,seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let wrap,go=0,seed=7;const sail=()=>$('#ship').style.translate=-go*Math.min(1,scrollY/(innerHeight*.7))+'px';addEventListener('scroll',sail,{passive:true});const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 
 // angle of a wedge, in degrees: 180 is the left horizon, 90 straight up, 0 the right horizon
 const arc=n=>{const g=gen(n),w=180/2**g,i=n-2**g;return[180-i*w,180-(i+1)*w]};
@@ -256,7 +260,7 @@ function draw(k){
   for(let i=9;i>0;i-=2.25)o+=`<circle cx="${cx}" cy="${hy}" r="${f(R+step*i)}" fill="${k==='p'?'#8f9dff':'#fff'}" opacity="${k==='p'?.045:.09}"/>`;
   if(k==='p'){
     for(let i=0;i<70;i++){const x=rnd()*W,y=rnd()*hy*.92,q=rnd();if(x<W*.72&&y<(small?96:hy*.6))continue;
-      o+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(.7+q*1.1)}" fill="#f6edcf" opacity="${f(.35+q*.5)}"/>`}
+      o+=`<circle${i%3?'':' class="tw"'} cx="${f(x)}" cy="${f(y)}" r="${f(.7+q*1.1)}" fill="#f6edcf" opacity="${f(.35+q*.5)}"/>`}
     // the unlit part of the moon: ancestors not confirmed
     o+=`<path d="M${cx} ${hy}L${p(R,180)}A${R} ${R} 0 0 1 ${p(R,90)}Z" fill="#2a326f"/>`;
     [[.90,162,.040],[.94,130,.045],[.88,124,.022],[.95,165.5,.016],[.87,132,.014]].forEach(([r,a,s])=>{const[x,y]=P(r*R,a);o+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(s*R)}" fill="#222960"/><circle cx="${f(x+s*R*.18)}" cy="${f(y+s*R*.18)}" r="${f(s*R*.8)}" fill="#313a7d"/>`});
@@ -290,7 +294,7 @@ function draw(k){
   o+=`<path d="M${cx} ${hy}L${p(rr[0],k==='p'?180:90)}A${rr[0]} ${rr[0]} 0 0 1 ${p(rr[0],k==='p'?90:0)}Z" fill="var(--red)"/>`;
   // earlier ancestors: a bird or a star each, one step out for every generation
   const rows={};BACK.filter(b=>sideOf(b[0])===k).forEach(b=>(rows[b[0]+'-'+b[1]]??=[]).push(b));
-  const edge=small?0:W-parseFloat(getComputedStyle($('#wc')).width)-parseFloat(getComputedStyle($('#wc')).right)-26;
+  const edge=small?0:W-parseFloat(getComputedStyle($('#wc')).width)-parseFloat(getComputedStyle($('#wc')).right)-34;
   const low=small?Math.acos(W*.43/(R+step*7.3))*180/Math.PI:Math.max(58,Math.acos(Math.min(1,edge/(R+step*7.3)))*180/Math.PI);
   const span={48:[89,86],49:[86.5,83],50:[83.5,79],51:[80,low],38:small?[153,146]:[162,155]};
   for(const key in rows){const row=rows[key];row.forEach((b,i)=>{
@@ -301,7 +305,7 @@ function draw(k){
     o+=`<a href="#${b[3]}" data-l="${b[0]}" aria-label="${b[2]}, ${b[1]}x-great-grandfather"><title>${b[2]}, ${b[1]}x-great-grandfather</title><g transform="translate(${f(x)} ${f(y)}) scale(${f(z)})"><rect x="-17" y="-15" width="34" height="30" fill="transparent"/>${mark}</g></a>`})}
   svg.innerHTML=o;
   if(k==='c'){const s=$('#ship'),w=small?Math.min(W*.34,190):Math.min(W*.30,R*.44);s.style.width=w+'px';s.style.height=w*190/220+'px';
-    s.style.left=f(rr[2]+(W-rr[2])*(small?.52:.55)-w/2)+'px';s.style.top=f(hy-w*.76)+'px';
+    s.style.left=f(W-w-W*.02)+'px';go=Math.max(0,W*.98-w-rr[2]*1.04);sail();s.style.top=f(hy-w*.76)+'px';
     const c=$('#cole');c.style.top=f(hy-rr[0]*.64)+'px';c.style.fontSize=f(Math.max(17,rr[0]*.40))+'px'}
   if(k==='p')wrap={R,hy,W};
   if(k==='p')hug();
@@ -315,7 +319,7 @@ function hug(){
   i.style.shapeOutside=`polygon(${pt.join(',')},${w}px 700px,${w}px 0px)`;
   // the longest lives get slightly smaller type when the window is short, to stay clear of the stars
   const top=Math.min(...[...document.querySelectorAll('#fp a path')].map(a=>a.getBoundingClientRect().top));
-  for(const s of[16,15.5,15,14.5,14]){box.style.fontSize=s+'px';if(box.lastElementChild.getBoundingClientRect().bottom<top)break}
+  for(const s of[16,15,14.5,14,13.5,13]){box.style.fontSize=s+'px';if(box.lastElementChild.getBoundingClientRect().bottom<top)break}
 }
 function mark(k){
   const svg=$(k==='p'?'#fp':'#fc'),n=sel[k],line=[];for(let i=n;i>1;i>>=1)line.push(i);
@@ -330,6 +334,7 @@ function show(n){
   if(k==='p')add('i','').setAttribute('aria-hidden','true');
   add('h3','',li.querySelector('h4').textContent);
   add('p','rel',n%2?REL[gen(n)].replace(/father$/i,m=>m[0]==='F'?'Mother':'mother'):REL[gen(n)]);
+  if(n>3){const line=[];for(let i=n;i>1;i>>=1)line.push(S[i][0]);add('p','f',[...line,'Cole'].join(' → '))}
   for(const c of ['.v','.t']){const x=li.querySelector(c);if(x)box.append(x.cloneNode(true))}
   box.classList.toggle('long',(li.querySelector('.t')?.textContent.length||0)>200);
   const far=BACK.filter(b=>b[0]===n);
