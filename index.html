@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cloud and Mooney family tree</title>
+<meta name="description" content="Five generations of the Cloud and Mooney families, and the earlier ancestors with a story to tell.">
+<meta name="theme-color" content="#141a44">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cloud and Mooney family tree">
+<meta property="og:description" content="Five generations back, then the earlier ancestors with a story to tell.">
+<meta property="og:url" content="https://colecloud.github.io/family-ancestry/">
+<meta property="og:image" content="https://colecloud.github.io/family-ancestry/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23141a44' d='M0 0h16v32H0z'/%3E%3Cpath fill='%236fbfea' d='M16 0h16v32H16z'/%3E%3Cpath fill='%23f6edcf' d='M16 4a12 12 0 0 0 0 24z'/%3E%3Cpath fill='%23fff' d='M16 8a5 5 0 0 1 8 4 5 5 0 0 1 2 9 5 5 0 0 1-10 5z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/abril-fatface.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Abril;src:url(fonts/abril-fatface.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;src:url(fonts/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Alegreya;src:url(fonts/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--night:#141a44;--moon:#f6edcf;--day:#6fbfea;--sea:#0d4a69;--red:#d7371f;--gold:#f3bd4b;--ink:#141a44;
+--gl:max(5vw,18px,env(safe-area-inset-left,0px));--gr:max(5vw,18px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.5 Alegreya,"Gill Sans","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul{margin:0;padding:0}ul{list-style:none}
+h2{font:400 clamp(34px,4.6vw,56px)/1.05 Abril,Didot,"Bodoni MT",Georgia,serif;text-wrap:balance}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* sky */
+.sky{position:relative;overflow-x:auto;overflow-y:hidden;background:var(--sea);scrollbar-width:none}
+.sky::-webkit-scrollbar{display:none}
+.in{position:relative;display:flex;width:100%}
+.half{flex:0 0 50%;position:relative}.moon{--col:min(25vw,350px)}
+.scene{position:relative;height:clamp(640px,100svh,940px);overflow:hidden}
+.moon .scene{background:var(--night)}.cloud .scene{background:var(--day)}
+.scene svg.fan{position:absolute;inset:0;width:100%;height:100%;display:block}
+.name{position:absolute;top:clamp(20px,4vh,40px);z-index:2;pointer-events:none}
+.name h2{font-size:clamp(56px,7vw,108px);line-height:.95}
+.name p{font-size:18px;margin-top:4px}
+.moon .name{left:var(--gl);color:var(--moon)}
+.cloud{--col:min(22vw,300px)}.cloud .name{right:var(--gr);width:var(--col);color:var(--ink)}
+.who{position:absolute;top:calc(clamp(20px,4vh,40px) + clamp(56px,7vw,108px) + 42px);z-index:2;width:var(--col);font-size:16px;line-height:1.42}
+.moon .who{left:var(--gl);color:var(--moon);width:min(430px,calc(100% - var(--gl) - 30px))}
+.who i{float:right;width:100%;height:700px}
+.cloud .who{right:var(--gr);color:var(--ink)}
+.who h3{font:400 24px/1.12 Abril,Georgia,serif}
+.who .rel{font-weight:700;margin:2px 0 7px}
+.who .v span{display:block}
+.who.long .v span{display:inline}.who.long .v span:not(:last-child)::after{content:". "}
+.who .t{margin-top:7px}
+.who .f{margin-top:7px}
+.fan g[role=button]{cursor:pointer;outline:none}
+.fan text{font-family:Alegreya,"Gill Sans",sans-serif;fill:var(--ink);pointer-events:none;text-anchor:middle}
+.fan .s{transition:fill .18s}
+.moon .on .s{fill:#ffb7a3}.cloud .on .s{fill:#ffc4b4}
+.fan .pick .s{fill:var(--red)}.fan .pick text{fill:#fff}
+.fan g[role=button]:hover .s{fill:#ffd9cd}.fan .pick[role=button]:hover .s{fill:var(--red)}
+.fan g[role=button]:focus-visible .s{stroke:var(--red);stroke-width:3}
+.fan a:hover path,.fan a:focus-visible path,.fan a.lit path{fill:var(--red)}
+.fan a.lit path.b{fill:none;stroke:var(--red)}.fan a:hover path.b,.fan a:focus-visible path.b{fill:none;stroke:var(--red)}
+.cole{position:absolute;left:50%;transform:translateX(-50%);z-index:3;color:#fff;font:400 22px/1 Abril,Georgia,serif;pointer-events:none}
+.waves{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:2;pointer-events:none;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='64'%3E%3Cpath fill='%230d4a69' d='M0 26c0-12 10-18 18-18s18 6 18 18c0-12 10-18 18-18s18 6 18 18v38H0z'/%3E%3C/svg%3E") 0 100%/72px 64px repeat-x,
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='64'%3E%3Cpath fill='%23146086' d='M0 18C0 6 10 0 18 0s18 6 18 18C36 6 46 0 54 0s18 6 18 18v46H0z'/%3E%3C/svg%3E") 18px 100%/72px 64px repeat-x}
+.ship{position:absolute;z-index:1;pointer-events:none;overflow:visible}
+@media(prefers-reduced-motion:no-preference){.ship g{animation:bob 6s ease-in-out infinite alternate;transform-origin:110px 180px}
+@keyframes bob{from{transform:rotate(-1.6deg)}to{transform:rotate(1.4deg) translateY(3px)}}}
+.pick-side{display:none}
+
+/* bands */
+.band{padding-block:clamp(40px,6vw,84px);padding-left:var(--gl);padding-right:var(--gr)}
+.wrap{max-width:1240px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.6vw,52px) clamp(24px,3.4vw,52px);grid-auto-flow:dense}
+.grid>header{grid-column:span 3}.grid>header.h2w{grid-column:span 2}
+.grid>header p{margin-top:12px;max-width:34em;font-size:19px}
+article{scroll-margin-top:28px}
+article h3{font:400 25px/1.12 Abril,Georgia,serif}
+.d{opacity:.86}
+article>p:last-child{margin-top:8px}
+.k{display:flex;align-items:center;gap:12px;margin-bottom:8px;line-height:1.2;font-size:16px}
+.k b{font:400 50px/1 Abril,Georgia,serif;flex:none}
+.k span{max-width:12em}
+.wide{grid-column:span 2}
+.wide h3{font-size:clamp(28px,3vw,38px)}.wide p{font-size:19px;margin-top:10px}.wide .d{margin-top:4px}
+article:target h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
+.sea{background:var(--sea);color:var(--moon);padding-top:clamp(20px,3vw,44px)}.sea .k b{color:var(--gold)}
+.mass{background:var(--moon)}.mass .k b{color:var(--red)}
+.penn{background:var(--gold)}.penn .k b{color:var(--night)}
+.rev{background:var(--red);color:#fff}.rev .k b{color:#ffe1a6}
+.kin{background:var(--day)}
+.kin .r{font-weight:700}
+.kin .grid{padding-bottom:clamp(36px,5vw,64px)}
+.kin h2.sm{font-size:clamp(28px,3.2vw,40px)}
+.cous{margin-top:22px;border-top:2px solid var(--ink)}
+.cous li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.95fr) minmax(0,1.6fr);gap:4px 28px;padding-block:13px;border-bottom:1px solid #141a4455}
+.cous h3{font:inherit}.cous h3 b{font:400 20px/1.2 Abril,Georgia,serif}.cous i{font-style:normal;white-space:nowrap}
+.all{background:var(--night);color:var(--moon)}
+.all header p{margin-top:14px;max-width:44em}
+details{border-top:1px solid #f6edcf55;margin-top:26px}
+summary{font:400 27px/1.2 Abril,Georgia,serif;padding-block:16px;cursor:pointer;list-style-position:outside}
+summary::marker{font-size:.6em;color:var(--gold)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:10px}
+.two>div{padding:20px 22px}
+.two .p{background:#222a61}.two .c{background:var(--day);color:var(--ink)}
+.two h3{font:700 17px/1.3 Alegreya,sans-serif;margin-bottom:12px}
+.two li{display:grid;grid-template-columns:2.1em minmax(0,1fr);padding-block:9px}
+.two .no{font:400 18px/1.35 Abril,Georgia,serif}
+.two h4{font:700 18px/1.3 Alegreya,sans-serif}
+.two .v span:not(:last-child)::after{content:". "}
+.foot{background:var(--night);color:var(--moon);padding-block:0 48px}
+.foot a{display:inline-block;padding-block:10px}
+
+/* phones and narrow windows: one side of the family at a time, swipe across */
+@media(max-width:999px){
+body{font-size:16px}
+.sky{scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.in{width:172%}
+.half{scroll-snap-align:start}.half.cloud{scroll-snap-align:end}
+.scene{height:clamp(420px,116vw,640px)}
+.name{top:14px}.name h2{font-size:clamp(50px,15vw,96px)}.name p{font-size:16px;margin-top:2px}
+.cloud .name{width:auto;text-align:right;right:20px}.moon .name{left:20px}
+.waves{height:40px;background-size:46px 40px,46px 40px;background-position:0 100%,12px 100%}
+.who i{display:none}.who.long .v span{display:block}.who.long .v span:not(:last-child)::after{content:none}
+.who{position:static!important;width:auto!important;padding:12px 20px 26px;color:var(--moon)!important;min-height:200px;font-size:17px}
+.pick-side{display:flex;gap:8px;padding:12px 18px 0;background:var(--sea)}
+.pick-side button{flex:1;min-height:44px;font:700 16px/1.1 Alegreya,sans-serif;border:2px solid var(--moon);background:none;color:var(--moon);border-radius:22px;cursor:pointer}
+.pick-side button[aria-pressed=true]{background:var(--moon);color:var(--night)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>header,.grid>header.h2w,.wide{grid-column:1/-1}
+.cous li{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}
+.grid{gap:26px}.grid>header p{font-size:17px}
+.k b{font-size:40px}.k span{max-width:none}article h3{font-size:22px}.wide p{font-size:17px}
+summary{font-size:22px;padding-block:12px}details{margin-top:0}.all header{margin-bottom:18px}
+.two{gap:10px}.two>div{padding:14px 14px}.two li{padding-block:6px}
+}
+</style>
+</head>
+<body>
+<h1 class="sr">Cloud and Mooney family tree</h1>
+<main>
+<div class="pick-side" role="group" aria-label="Choose a side of the family">
+<button type="button" id="b-p" aria-pressed="true">Paul’s side</button><button type="button" id="b-c" aria-pressed="false">Carole’s side</button></div>
+<section class="sky" id="tree" aria-label="The family tree, drawn as a moon and a cloud">
+<div class="in">
+ <div class="half moon">
+  <div class="scene"><svg class="fan" id="fp" role="group" aria-label="Paul’s side"></svg>
+   <div class="name"><h2>Mooney</h2><p>Paul’s side. Tap a name.</p></div><div class="waves"></div></div>
+  <div class="who" id="wp" aria-live="polite"></div>
+ </div>
+ <div class="half cloud">
+  <div class="scene"><svg class="fan" id="fc" role="group" aria-label="Carole’s side"></svg>
+   <svg class="ship" id="ship" viewBox="0 0 220 190" aria-hidden="true"><g>
+    <path fill="none" stroke="#141a44" stroke-width="4" stroke-linecap="round" d="M2 114 40 142M66 146V34M114 146V14M168 124V52"/>
+    <path fill="#d7371f" d="M66 34C54 28 48 38 34 31V44C48 50 54 41 66 46zM114 14C100 7 92 19 76 11V26C92 33 100 22 114 28z"/>
+    <path fill="#fff" d="M50 52 86 50C76 62 76 74 88 84L44 86C30 74 34 60 50 52zM42 92 90 90C78 104 80 118 92 128L36 132C22 116 26 100 42 92zM96 34 136 32C126 46 126 60 138 70L90 72C76 60 80 42 96 34zM88 78 140 76C128 92 130 112 144 124L82 128C66 112 70 88 88 78zM154 68 186 66C178 80 180 92 190 102L150 106C138 94 142 76 154 68z"/>
+    <path fill="#c9e2f1" d="M76 51 86 50C76 62 76 74 88 84L76 85C68 74 68 62 76 51zM78 91 90 90C78 104 80 118 92 128L78 129C70 116 70 104 78 91zM124 33 136 32C126 46 126 60 138 70L125 71C117 60 117 46 124 33zM126 77 140 76C128 92 130 112 144 124L128 125C118 112 118 92 126 77zM176 67 186 66C178 80 180 92 190 102L179 103C171 92 170 80 176 67z"/>
+    <path fill="#141a44" d="M16 136C44 148 122 150 160 134L172 116 212 108 206 152C198 180 176 190 110 190 58 190 34 172 16 136z"/>
+    <path fill="#f3bd4b" d="M28 148C60 160 130 160 166 146L178 130 208 125 207 133 182 138 170 154C132 168 62 168 34 156z"/>
+   </g></svg>
+   <div class="name"><h2>Cloud</h2><p>Carole’s side. Tap a name.</p></div><div class="waves"></div></div>
+  <div class="who" id="wc" aria-live="polite"></div>
+ </div>
+ <div class="cole" id="cole">Cole</div>
+</div>
+</section>
+
+<section class="band sea"><div class="wrap grid">
+<header class="h2w"><h2>Crossing to New England</h2><p>Each bird and star above the tree is one of these earlier ancestors. The higher it is, the further back they lived. Tap one to go to its story.</p></header>
+<article id="john-clarke"><p class="k"><b>12x</b><span>great-grandfather, through <a href="#tree" data-go="50">Winthrop Conant</a></span></p><h3>John Clarke</h3><p class="d">d. 1585</p><p>His name stands first on the grant by which the townsmen of Colyton, Devon, bought part of the manor from Henry VIII.</p></article><article id="roger-conant"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="50">Winthrop Conant</a></span></p><h3>Roger Conant</h3><p class="d">1592–1679</p><p>Led the Cape Ann settlers to Naumkeag, now Salem, Massachusetts, in 1626.</p></article><article id="stephen-bachiler"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="49">Elvira Blake</a></span></p><h3>Rev. Stephen Bachiler</h3><p class="d">about 1561–1656</p><p>Vicar of Wherwell, Hampshire. Came over in 1632, past 70, founded Hampton, New Hampshire, in 1638, and later went home to England.</p></article><article id="john-cogswell"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Cogswell</h3><p class="d">about 1592–1669</p><p>Survived the wreck of the Angel Gabriel at Pemaquid, Maine, on 15 August 1635, and settled at Ipswich, Massachusetts.</p></article><article id="john-tuttle"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Tuttle</h3><p class="d">d. 1656</p><p>Came on the Planter in 1635 and settled at Ipswich, Massachusetts, but died back across the ocean at Carrickfergus, County Antrim.</p></article><article id="john-whitney"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Whitney</h3><p class="d">1592–1673</p><p>A London merchant tailor, apprenticed in 1607. Sailed with his wife Elinor and five sons on the Elizabeth and Ann in 1635, and settled at Watertown, Massachusetts.</p></article><article id="dolor-davis"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>Dolor Davis</h3><p class="d">d. 1673</p><p>Carpenter and master-builder. Married in Kent and came over in 1634. Two Massachusetts governors, John Davis and John Davis Long, descend from him.</p></article></div></section>
+
+<section class="band mass"><div class="wrap grid">
+<header><h2>Trouble in Massachusetts</h2></header>
+<article id="john-gibson-jr"><p class="k"><b>9x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Gibson Jr.</h3><p class="d">about 1641–1679</p><p>In 1660 the Gibsons were sued for calling their neighbor Mary Holman a witch. John, still a minor, had to admit in court that he had “wronged and scandalously slandered” her. He died of smallpox in 1679.</p></article><article id="timothy-gibson"><p class="k"><b>8x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>Dea. Timothy Gibson</h3><p class="d">about 1679–1757</p><p>He was John’s orphaned baby. Mary Holman’s brother Abraham raised him, and in 1703 deeded him a 60-acre farm out of “my love unto and care of Timothy Gibson”.</p></article><article class="wide" id="brookfield"><h3>The Brookfield ambush</h3><p class="d">2 August 1675</p><p class="lead">Three 9x-great-grandfathers, all through <a href="#tree" data-go="51">Sophia Wetherbee</a>, rode in a treaty party of about twenty when 200 or 300 Nipmuc warriors ambushed it.</p><p><b>Shadrach Hapgood</b> was killed. <b>Capt. Thomas Wheeler</b> was badly wounded, and saved by his son. <b>Lt. Simon Davis</b> took command. Wheeler wrote <cite>A True Narrative of the Lord’s Providence</cite> about it.</p></article><article id="john-howe"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Howe</h3><p class="d">d. 1680 or later</p><p>Kept the first public house in Marlborough, Massachusetts.</p></article><article id="samuel-ward"><p class="k"><b>9x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>Samuel Ward</h3><p class="d">1641–1729</p><p>His will calls him “well stricken in years and crazy in body, but of perfect mind and memory”. His children contested it.</p></article></div></section>
+
+<section class="band penn"><div class="wrap grid">
+<header><h2>The Pennsylvania Brethren</h2></header>
+<article id="john-michael-pfautz"><p class="k"><b>8x</b><span>great-grandfather, through <a href="#tree" data-go="38">Allen Rock</a></span></p><h3>John Michael Pfautz</h3><p>Born in Switzerland and driven by persecution to the Palatinate, says the family book of 1881. The ship lists have him on the William and Sarah in 1727.</p></article><article id="michael-pfautz"><p class="k"><b>7x</b><span>great-grandfather, through <a href="#tree" data-go="38">Allen Rock</a></span></p><h3>Michael Pfautz</h3><p class="d">1709–1769</p><p>John Michael’s son. Farmed near Lititz, and was elder of the Conestoga Brethren from 1748.</p></article><article id="henry-mohler"><p class="k"><b>7x</b><span>great-grandfather, through <a href="#tree" data-go="38">Allen Rock</a></span></p><h3>Henry Mohler</h3><p class="d">1728–1774</p><p>A member of Michael’s congregation. He left his wife wheat, rye, half a hog and three barrels of cider a year.</p></article></div></section>
+
+<section class="band rev"><div class="wrap grid">
+<header class="h2w"><h2>The Revolutionary years</h2></header>
+<article id="daniel-maccloud"><p class="k"><b>5x</b><span>great-grandfather, through <a href="#tree" data-go="48">Rufus Cloud</a></span></p><h3>Daniel MacCloud</h3><p class="d">about 1743–1771</p><p>The earliest confirmed Cloud. A carpenter at Pomfret, Connecticut, he “fell from a staging and survived but a few hours”. He left a widow, Mary Cleveland, and four sons.</p></article><article id="daniel-conant"><p class="k"><b>5x</b><span>great-grandfather, through <a href="#tree" data-go="50">Winthrop Conant</a></span></p><h3>Daniel Conant</h3><p class="d">about 1740–1808</p><p>Minuteman, wounded on the first day of the Revolution. The casualty list of 19 April 1775 reads “STOW: Daniel Conant, Wounded.”</p></article><article id="samuel-partridge-sr"><p class="k"><b>6x</b><span>great-grandfather, through <a href="#tree" data-go="48">Rufus Cloud</a></span></p><h3>Samuel Partridge Sr.</h3><p class="d">b. 1721 or 1722</p><p>Militia lieutenant who moved to Norwich, Vermont, about 1765. Four of his sons served in the Revolution, and one, Ephraim, died a prisoner in Canada.</p></article><article id="ephraim-hapgood"><p class="k"><b>6x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>Ens. Ephraim Hapgood</h3><p class="d">1725–1780</p><p>Lost in a shipwreck off Maine on his way home.</p></article></div></section>
+
+<section class="band kin"><div class="wrap">
+<div class="grid"><header><h2>Close family</h2></header>
+<article id="james-elliott-mooney"><h3>Dr. James Elliott Mooney</h3><p class="d">1901–1968</p><p class="r">Great-granduncle</p><p>Helped plan the U.S. Antarctic program, and was a friend of Admiral Byrd. President of Beaver College and of the University of Tampa. Mount Mooney in Antarctica is named for him.</p></article><article id="miles-rock"><h3>Miles Rock</h3><p class="d">1840–1901</p><p class="r">3x-great-granduncle, brother of Allen Rock</p><p>Astronomer and engineer. Helped set up Argentina’s national observatory, observed the 1882 transit of Venus from Santiago, and led the Guatemala Boundary Commission.</p></article><article id="amy-rock-ransome"><h3>Amy Rock Ransome</h3><p class="d">1872–1942</p><p class="r">Miles’s daughter, 1st cousin 4x removed</p><p>Geologist at the U.S. Geological Survey, then a suffrage leader.</p></article></div>
+<h2 class="sm">Historical cousins</h2>
+<ul class="cous"><li><h3><b>Capt. Isaac Davis</b> <i>1745–1775</i></h3><p class="r">1st cousin 7x removed</p><p>Captain of the Acton minutemen. Said “I haven’t a man that’s afraid to go”, led them at Concord’s North Bridge, and was killed there.</p></li><li><h3><b>Capt. Alden Partridge</b> <i>1785–1854</i></h3><p class="r">Double 1st cousin 6x removed</p><p>Superintendent of West Point, and founder of what became Norwich University.</p></li><li><h3><b>Clement Studebaker</b> <i>1831–1901</i> and <b>John Mohler Studebaker</b> <i>1833–1917</i></h3><p class="r">2nd cousins 6x removed, through Henry Mohler</p><p>Clement opened the wagon shop at South Bend, Indiana, in 1852. John joined in 1858 with money made building wheelbarrows for California gold miners.</p></li><li><h3><b>Eli Whitney</b> <i>1765–1825</i></h3><p class="r">5th cousin 6x removed, through John Whitney</p><p>Invented the cotton gin, which entrenched slavery across the South.</p></li><li><h3><b>Josiah Dwight Whitney</b> <i>1819–1896</i></h3><p class="r">5th cousin 5x removed, through John Whitney’s son Richard</p><p>State geologist of California. Mount Whitney is named for him.</p></li><li><h3><b>Ralph Waldo Emerson</b> <i>1803–1882</i></h3><p class="r">5th cousin 6x removed, through John Cogswell</p><p>Essayist and poet.</p></li><li><h3><b>Nathaniel Hawthorne</b> <i>1804–1864</i></h3><p class="r">5th cousin 6x removed, through John Cogswell</p><p>Novelist.</p></li><li><h3><b>Elias Howe</b> <i>1819–1867</i></h3><p class="r">6th cousin 5x removed, through John Howe</p><p>Patented the lockstitch sewing machine in 1846.</p></li><li><h3><b>Grover Cleveland</b> <i>1837–1908</i></h3><p class="r">6th cousin 3x removed, through Moses Cleveland of Woburn, Massachusetts</p><p>U.S. president, 1885–89 and 1893–97.</p></li></ul>
+<p style="margin-top:14px">“6x removed” counts the generations between the cousin and Cole.</p>
+</div></section>
+
+<section class="band all"><div class="wrap">
+<header><h2>The whole tree</h2><p>Cole is 1. A person’s father is double their number, and their mother is double plus one, so 12’s parents are 24 and 25. A missing number means that ancestor isn’t confirmed. Living relatives are shown by name only.</p></header>
+<details open><summary>Parents</summary><div class="two"><div class="p"><h3>Paul’s side</h3><ul><li data-n="2"><b class="no">2</b><div><h4>Paul Mooney</h4><p class="t">Living.</p></div></li></ul></div><div class="c"><h3>Carole’s side</h3><ul><li data-n="3"><b class="no">3</b><div><h4>Carole Cloud</h4><p class="t">Living.</p></div></li></ul></div></div></details>
+<details open><summary>Grandparents</summary><div class="two"><div class="p"><h3>Paul’s side</h3><ul><li data-n="4"><b class="no">4</b><div><h4>Rev. Edward Rock Mooney</h4><p class="v"><span>Born 25 Aug 1925, Livonia, Livingston Co., NY</span><span>Died 30 Mar 2018, Sellersville, PA</span><span>Married 16 Jun 1956, Princeton, NJ</span></p><p class="t">Presbyterian minister at Allentown and Springfield, PA, and St. Clairsville, OH. Studied engineering at Rensselaer, then trained at Princeton Seminary (1955).</p></div></li><li data-n="5"><b class="no">5</b><div><h4>Dorothy Faye Kirkwood</h4><p class="v"><span>Born 31 Mar 1926, Portland, OR</span><span>Died 3 Sep 2016, Sellersville, PA</span></p><p class="t">Studied at Princeton Seminary.</p></div></li></ul></div><div class="c"><h3>Carole’s side</h3><ul><li data-n="6"><b class="no">6</b><div><h4>Donald Emerson Cloud</h4><p class="v"><span>Born 9 Aug 1928</span><span>Died 2 Feb 2018</span></p><p class="t">In the 1950 census of Cook Co., IL.</p></div></li><li data-n="7"><b class="no">7</b><div><h4>Doris LaDonna Jenkins</h4></div></li></ul></div></div></details>
+<details open><summary>Great-grandparents</summary><div class="two"><div class="p"><h3>Paul’s side</h3><ul><li data-n="8"><b class="no">8</b><div><h4>Dr. Edward Samuel Mooney Jr.</h4><p class="v"><span>Born 15 Feb 1891, Covington, Wyoming Co., NY</span><span>Died 18 Feb 1959</span><span>Married 20 Aug 1924, Lancaster, PA</span></p><p class="t">Worked for the New York State Education Department. Ph.D. Columbia 1929; honorary doctorates from Beaver College, St. Bonaventure and Wagner.</p></div></li><li data-n="9"><b class="no">9</b><div><h4>Mary Elizabeth Kurtz</h4><p class="v"><span>Born 1892, Felton, York Co., PA</span><span>Died 1970</span></p><p class="t">At Wrightsville, York Co., in the 1900 census.</p></div></li><li data-n="10"><b class="no">10</b><div><h4>Rev. Thomas Irven Kirkwood</h4><p class="v"><span>Born 26 Apr 1896, Hillsboro, Washington Co., OR</span><span>Died 19 Aug 1931, Nehalem River, near Jewell, OR</span><span>Married 12 Jun 1924, Pierce Co., WA</span></p><p class="t">Twin of Bessie Irene. Drowned at 35.</p></div></li><li data-n="11"><b class="no">11</b><div><h4>Ida Bergstrand</h4><p class="v"><span>Born 26 Feb 1894, Oregon</span><span>Died 18 Dec 1973, Beaverton, OR</span></p></div></li></ul></div><div class="c"><h3>Carole’s side</h3><ul><li data-n="12"><b class="no">12</b><div><h4>William Stewart Cloud</h4><p class="v"><span>Born 20 Apr 1893, Brooklyn, NY</span><span>Died 31 Dec 1966, Wilmette, IL</span></p><p class="t">Inventor with more than 20 patents. NYU 1915. Founded Cloud Corp., packaging machinery. Patent 2,648,297, for making candy, was issued 11 Aug 1953.</p></div></li><li data-n="13"><b class="no">13</b><div><h4>Daisy Venus Sivley</h4><p class="v"><span>Born 30 Jul 1892, Alton, IL</span><span>Died 14 Nov 1976</span></p></div></li></ul></div></div></details>
+<details open><summary>2x-great-grandparents</summary><div class="two"><div class="p"><h3>Paul’s side</h3><ul><li data-n="16"><b class="no">16</b><div><h4>Edward S. Mooney Sr.</h4><p class="v"><span>Born Aug 1860, Doonbought, County Antrim, Ireland</span><span>Died 12 Jun 1939, Rochester, NY</span><span>Married about 1890</span></p><p class="t">Came over with his parents in 1872. Attended Dansville seminary and Eastman College, held a business post at Peekskill, then was superintendent of the Livingston County farm. Farmed at Pavilion and Sparta. In the 1875 census he appears twice: at home in North Dansville, and working on John McNair’s farm in Sparta.</p></div></li><li data-n="17"><b class="no">17</b><div><h4>Ellen Jane Massey</h4><p class="v"><span>Born May 1862, NY</span><span>Died 1935</span></p><p class="t">Both parents born in Ireland.</p></div></li><li data-n="18"><b class="no">18</b><div><h4>Rev. Daniel S. Kurtz</h4><p class="v"><span>Born 19 Mar 1860, Lancaster, PA</span><span>Died 22 Jan 1924, Lancaster, PA</span><span>Married 15 Jan 1889, Lancaster, PA</span></p><p class="t">Buried at Lancaster Cemetery.</p></div></li><li data-n="19"><b class="no">19</b><div><h4>Lydia Schriver Rock</h4><p class="v"><span>Born 5 Jul 1861, Lancaster, PA</span><span>Died 23 Jan 1925, Lancaster, PA</span></p><p class="t">Buried beside her grandmother, Mary Graver.</p></div></li><li data-n="20"><b class="no">20</b><div><h4>John A. Kirkwood</h4><p class="v"><span>Born Jan 1861, Iowa</span><span>Died 1953</span><span>Married about 1887</span></p><p class="t">His father was born in Scotland.</p></div></li><li data-n="21"><b class="no">21</b><div><h4>Lucy Lois Hough</h4><p class="v"><span>Born 24 Apr 1862, Brooklyn Township, Lee Co., IL</span><span>Died 20 Jul 1936, Portland, OR</span></p></div></li><li data-n="22"><b class="no">22</b><div><h4>Karl Fredrik Bergstrand</h4><p class="v"><span>Born 1 Apr 1857, Hedemora, Dalarna, Sweden</span><span>Died 18 Apr 1924, Portland, OR</span><span>Married Nov 1878</span></p><p class="t">Born at Dalkarlsbo. In 1880 he lived at Prästhytteby, next door to his father. Later moved to the town of Hedemora. A son, Joel, died at two weeks old in July 1887. Emigrated in 1890 to Reedville, OR.</p></div></li><li data-n="23"><b class="no">23</b><div><h4>Karolina Kristina Karlsdotter</h4><p class="v"><span>Born 5 Jan 1855, Norrbärke, Dalarna, Sweden</span><span>Died 1901, Hillsboro, Washington Co., OR</span></p><p class="t">Baptized Carolina Christina.</p></div></li></ul></div><div class="c"><h3>Carole’s side</h3><ul><li data-n="24"><b class="no">24</b><div><h4>Charles Emerson Cloud</h4><p class="v"><span>Born 10 Aug 1852, Norwich, VT</span><span>Died 24 Nov 1921, Tyringham, MA</span><span>Married 7 Sep 1887</span></p><p class="t">Dartmouth 1878, Chandler Scientific Department.</p></div></li><li data-n="25"><b class="no">25</b><div><h4>Nellie (Ellen) Maria Conant</h4><p class="v"><span>Born 13 May 1857, Acton, MA</span><span>Died 31 May 1936</span></p><p class="t">Twin of Edward.</p></div></li><li data-n="26"><b class="no">26</b><div><h4>Garland Marion Sivley</h4><p class="t">Riverboat captain.</p></div></li><li data-n="27"><b class="no">27</b><div><h4>Josie Isabel Osborne</h4></div></li></ul></div></div></details>
+<details open><summary>3x-great-grandparents</summary><div class="two"><div class="p"><h3>Paul’s side</h3><ul><li data-n="32"><b class="no">32</b><div><h4>James Mooney</h4><p class="v"><span>Born about 1823–25</span></p><p class="t">Farmer of Doonbought, in Dunaghy parish, and its only Mooney landholder about 1860. Ulster Presbyterian. Brought his family to America in 1872. A farm laborer at North Dansville, NY, in 1875, and at Cumminsville by 1880.</p></div></li><li data-n="33"><b class="no">33</b><div><h4>Jane</h4><p class="v"><span>Born about 1822–24</span></p><p class="t">Born in Ireland. She was 53 in the 1875 census. Signed an 1893 mortgage with an X.</p></div></li><li data-n="36"><b class="no">36</b><div><h4>Daniel Kurtz</h4><p class="v"><span>Born 17 Nov 1824, Lancaster, PA</span><span>Died 23 Apr 1908, Lancaster, PA</span></p><p class="t">Married first Susanna Stauffer (1817–1845).</p></div></li><li data-n="37"><b class="no">37</b><div><h4>Anna Elizabeth Stoner</h4><p class="v"><span>Born 14 May 1827, Lancaster, PA</span><span>Died 13 Jul 1920, Lancaster, PA</span></p><p class="t">Her grandfather Isaac Stoner’s 1846 will leaves $50 to “my dear grandchild Elizabeth intermarried with Daniel Kurtz”.</p></div></li><li data-n="38"><b class="no">38</b><div><h4>Allen Rock</h4><p class="v"><span>Born 20 Apr 1835, Lancaster, PA</span><span>Died 22 Oct 1893, Richmond, VA</span></p></div></li><li data-n="39"><b class="no">39</b><div><h4>Mary A. Shriver</h4><p class="v"><span>Born 4 Apr 1839</span><span>Died 12 Feb 1901</span></p></div></li><li data-n="43"><b class="no">43</b><div><h4>Hannah Hough</h4><p class="v"><span>Born 1825</span><span>Died 1904</span></p><p class="t">Hough is her married name.</p></div></li><li data-n="44"><b class="no">44</b><div><h4>Erik Bengtsson Bergstrand</h4><p class="v"><span>Born 19 Sep 1829 (bapt. 20 Sep), Fryksände, Värmland, Sweden</span><span>Married 1853</span></p><p class="t">Farm laborer, from the farm Bada. In Hedemora parish by 1853, at Dalkarlsbo. Born Erik Bengtsson: the parish household book strikes out “Bengtson” and writes “Bergstrand”. Married second Anna Greta Lindqvist, the family’s maid, in 1864.</p></div></li><li data-n="45"><b class="no">45</b><div><h4>Stina Andersdotter</h4><p class="v"><span>Born 17 Feb 1821, Hedemora, Dalarna, Sweden</span><span>Died 1863, Hedemora, Dalarna, Sweden</span></p><p class="t">From Kockbo. A widow with a son, Anders Gustaf, when she married Erik. Their sons: Erik 1853, Johan 1855–57, Karl, Per Johan 1860.</p></div></li><li data-n="46"><b class="no">46</b><div><h4>Carl Göransson</h4><p class="v"><span>Married 14 Jul 1854, Norrbärke, Dalarna, Sweden</span></p><p class="t">Other children: Carl Erik, Elisabeth Sophia.</p></div></li><li data-n="47"><b class="no">47</b><div><h4>Stina Lisa Ersdotter</h4></div></li></ul></div><div class="c"><h3>Carole’s side</h3><ul><li data-n="48"><b class="no">48</b><div><h4>Rufus Bailey Cloud</h4><p class="v"><span>Born 15 Oct 1818</span><span>Died 5 Feb 1912</span><span>Married 15 Mar 1842</span></p></div></li><li data-n="49"><b class="no">49</b><div><h4>Elvira Cass Blake</h4><p class="v"><span>Born 2 Dec 1820</span><span>Died 8 Apr 1903</span></p></div></li><li data-n="50"><b class="no">50</b><div><h4>Winthrop Faulkner Conant</h4><p class="v"><span>Born 11 Jun 1814, Acton, MA</span><span>Died 18 Sep 1870</span><span>Married 29 Dec 1842</span></p></div></li><li data-n="51"><b class="no">51</b><div><h4>Sophia Wetherbee</h4><p class="v"><span>Born 11 Mar 1817, Acton, MA</span><span>Died 3 Nov 1877</span></p></div></li></ul></div></div></details>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap"><a href="#tree">Back to the moon and the cloud</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+const BACK=[[50, 12, "John Clarke", "john-clarke"], [50, 10, "Roger Conant", "roger-conant"], [49, 10, "Rev. Stephen Bachiler", "stephen-bachiler"], [51, 10, "John Cogswell", "john-cogswell"], [51, 10, "John Tuttle", "john-tuttle"], [51, 10, "John Whitney", "john-whitney"], [51, 10, "Dolor Davis", "dolor-davis"], [51, 9, "John Gibson Jr.", "john-gibson-jr"], [51, 8, "Dea. Timothy Gibson", "timothy-gibson"], [51, 9, "Shadrach Hapgood", "brookfield"], [51, 9, "Capt. Thomas Wheeler", "brookfield"], [51, 9, "Lt. Simon Davis", "brookfield"], [51, 10, "John Howe", "john-howe"], [51, 9, "Samuel Ward", "samuel-ward"], [38, 8, "John Michael Pfautz", "john-michael-pfautz"], [38, 7, "Michael Pfautz", "michael-pfautz"], [38, 7, "Henry Mohler", "henry-mohler"], [48, 5, "Daniel MacCloud", "daniel-maccloud"], [50, 5, "Daniel Conant", "daniel-conant"], [48, 6, "Samuel Partridge Sr.", "samuel-partridge-sr"], [51, 6, "Ens. Ephraim Hapgood", "ephraim-hapgood"]];
+// short names for the wedges: number:[given, surname]
+const S={2:['Paul','Mooney'],3:['Carole','Cloud'],4:['Edward','Mooney'],5:['Dorothy','Kirkwood'],6:['Donald','Cloud'],7:['Doris','Jenkins'],8:['Edward','Mooney Jr.'],9:['Mary','Kurtz'],10:['Thomas','Kirkwood'],11:['Ida','Bergstrand'],12:['William','Cloud'],13:['Daisy','Sivley'],16:['Edward','Mooney Sr.'],17:['Ellen','Massey'],18:['Daniel','Kurtz'],19:['Lydia','Rock'],20:['John','Kirkwood'],21:['Lucy','Hough'],22:['Karl','Bergstrand'],23:['Karolina','Karlsdotter'],24:['Charles','Cloud'],25:['Nellie','Conant'],26:['Garland','Sivley'],27:['Josie','Osborne'],32:['James','Mooney'],33:['Jane',''],36:['Daniel','Kurtz'],37:['Anna','Stoner'],38:['Allen','Rock'],39:['Mary','Shriver'],43:['Hannah','Hough'],44:['Erik','Bergstrand'],45:['Stina','Andersdotter'],46:['Carl','Göransson'],47:['Stina Lisa','Ersdotter'],48:['Rufus','Cloud'],49:['Elvira','Blake'],50:['Winthrop','Conant'],51:['Sophia','Wetherbee']};
+const REL=['','Father','Grandfather','Great-grandfather','2x-great-grandfather','3x-great-grandfather'];
+const gen=n=>31-Math.clz32(n), sideOf=n=>{while(n>3)n>>=1;return n===2?'p':'c'};
+const sel={p:32,c:12}, narrow=matchMedia('(max-width:999px)');
+const f=x=>x.toFixed(1);
+let wrap,seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+// angle of a wedge, in degrees: 180 is the left horizon, 90 straight up, 0 the right horizon
+const arc=n=>{const g=gen(n),w=180/2**g,i=n-2**g;return[180-i*w,180-(i+1)*w]};
+
+function draw(k){
+  const svg=$(k==='p'?'#fp':'#fc'), W=svg.clientWidth, H=svg.clientHeight, small=narrow.matches;
+  if(!W)return;
+  const sea=small?34:55, hy=H-sea, cx=k==='p'?W:0;
+  const R=small?Math.min(W*.955,(hy-20)*.77):Math.min(W*.74,(hy-30)*.655);
+  const step=Math.max(8,Math.min(30,(hy-(small?12:26)-R)/9.4));
+  const rr=[.13,.29,.46,.63,.805,1].map(x=>x*R);
+  const P=(r,a)=>[cx+r*Math.cos(a*Math.PI/180),hy-r*Math.sin(a*Math.PI/180)], p=(r,a)=>P(r,a).map(f).join(' ');
+  const mine=Object.keys(S).map(Number).filter(n=>sideOf(n)===k);
+  let o='';
+  seed=k==='p'?11:5;
+  // sky: pale rings, one for each two generations further back
+  for(let i=9;i>0;i-=2.25)o+=`<circle cx="${cx}" cy="${hy}" r="${f(R+step*i)}" fill="${k==='p'?'#8f9dff':'#fff'}" opacity="${k==='p'?.045:.09}"/>`;
+  if(k==='p'){
+    for(let i=0;i<70;i++){const x=rnd()*W,y=rnd()*hy*.92,q=rnd();if(x<W*.72&&y<(small?96:hy*.6))continue;
+      o+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(.7+q*1.1)}" fill="#f6edcf" opacity="${f(.35+q*.5)}"/>`}
+    // the unlit part of the moon: ancestors not confirmed
+    o+=`<path d="M${cx} ${hy}L${p(R,180)}A${R} ${R} 0 0 1 ${p(R,90)}Z" fill="#2a326f"/>`;
+    [[.90,162,.040],[.94,130,.045],[.88,124,.022],[.95,165.5,.016],[.87,132,.014]].forEach(([r,a,s])=>{const[x,y]=P(r*R,a);o+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(s*R)}" fill="#222960"/><circle cx="${f(x+s*R*.18)}" cy="${f(y+s*R*.18)}" r="${f(s*R*.8)}" fill="#313a7d"/>`});
+  }else{
+    // far clouds
+    const puff=(x,y,s,c)=>`<path transform="translate(${f(x)} ${f(y)}) scale(${s})" fill="${c}" d="M0 0a17 17 0 0 1 3-33 26 26 0 0 1 47-9 22 22 0 0 1 36 10 17 17 0 0 1 6 32z"/>`;
+    o+=puff(W*.72,hy-R*.30,small?.75:1.5,'#8fcdef')+puff(W*.5,hy-R*.06,small?.7:1.35,'#a4d7f3')+(small?'':puff(W*.86,hy-R*.62,1,'#8fcdef'));
+  }
+  const cell=(n,shape,tone,shadow='')=>{
+    const g=gen(n),[a0,a1]=arc(n),am=(a0+a1)/2-(n===32?.9:0),[gv,sn0]=S[n],sn=small?sn0.replace(/ [JS]r\.$/,''):sn0,one=small&&g>3||!sn||n===32&&R<500;
+    const rm=(rr[g]+rr[g-1])/2+(k==='c'?(g<5?(small?3:6):7):0),[x,y]=P(rm,am);
+    const fs=g>3?(small?13:Math.max(13,Math.min(16,R*.031))):(small?13:Math.max(14,Math.min(18,R*.036)));
+    const rot=g>3?(k==='p'?180-am:-am):0, L=fs*1.02;
+    const tx=one?`<tspan x="0" y="${f(fs*.32)}">${gv}</tspan>`:`<tspan x="0" y="${f(-L*.5+fs*.32)}">${gv}</tspan><tspan x="0" y="${f(L*.5+fs*.32)}">${sn}</tspan>`;
+    return`<g role="button" tabindex="0" data-n="${n}" aria-label="${gv} ${sn}">${shadow}<path class="s" fill="${tone}" stroke="${k==='p'?'#cdbf92':'#a9d2ea'}" stroke-width="1.2" d="${shape}"/><text transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})" font-size="${f(fs)}" font-weight="${g<4?700:400}">${tx}</text></g>`};
+  if(k==='p'){
+    const tone=['','#fff9e4','#faf1d5','#f4e9c6','#eee1b8','#f6edcf'];
+    mine.sort((a,b)=>b-a).forEach(n=>{const g=gen(n),[a0,a1]=arc(n),r=rr[g],q=rr[g-1];
+      o+=cell(n,`M${p(q,a0)}L${p(r,a0)}A${f(r)} ${f(r)} 0 0 1 ${p(r,a1)}L${p(q,a1)}A${f(q)} ${f(q)} 0 0 0 ${p(q,a0)}Z`,tone[g])});
+    // craters, over the wedges but under nothing that needs reading
+    [[.245,101,.017],[.235,169,.013],[.40,139,.022],[.405,96,.014],[.36,175,.013],[.585,158,.020],[.50,134.5,.013],[.60,112.5,.015],[.595,92,.011],[.79,123.7,.012],[.80,101.2,.011],[.815,146.2,.012],[.98,151.8,.010],[.98,106.9,.010]].forEach(([r,a,s])=>{
+      const[x,y]=P(r*R,a);o+=`<g pointer-events="none" opacity=".8"><circle cx="${f(x)}" cy="${f(y)}" r="${f(s*R)}" fill="#cdbf92" opacity=".55"/><path d="M${f(x-s*R)} ${f(y)}A${f(s*R)} ${f(s*R)} 0 0 1 ${f(x+s*R)} ${f(y)}A${f(s*R*1.25)} ${f(s*R*1.25)} 0 0 0 ${f(x-s*R)} ${f(y)}Z" fill="#a8986a" opacity=".6"/></g>`});
+  }else{
+    // each generation is a layer of cut paper cloud, laid over the one behind it
+    const tone=['','#d3eaf8','#e2f1fb','#edf7fd','#f7fbfe','#ffffff'],bumps=[0,4,3,2,1,1];
+    const puffy=(n,r)=>{const g=gen(n),[a0,a1]=arc(n),m=bumps[g];let d=`M${cx} ${hy}L${p(r,a0)}`;
+      for(let i=1;i<=m;i++){const c=2*r*Math.sin((a0-a1)/m/2*Math.PI/180);d+=`A${f(c*.56)} ${f(c*.56)} 0 0 1 ${p(r,a0+(a1-a0)*i/m)}`}return d+'Z'};
+    mine.sort((a,b)=>b-a).forEach(n=>{const g=gen(n),r=rr[g]-(small?3:6);
+      o+=cell(n,puffy(n,r),tone[g],`<path d="${puffy(n,r+(small?3:6))}" fill="#a9d2ea"/>`)});
+  }
+  o+=`<path d="M${cx} ${hy}L${p(rr[0],k==='p'?180:90)}A${rr[0]} ${rr[0]} 0 0 1 ${p(rr[0],k==='p'?90:0)}Z" fill="var(--red)"/>`;
+  // earlier ancestors: a bird or a star each, one step out for every generation
+  const rows={};BACK.filter(b=>sideOf(b[0])===k).forEach(b=>(rows[b[0]+'-'+b[1]]??=[]).push(b));
+  const edge=small?0:W-parseFloat(getComputedStyle($('#wc')).width)-parseFloat(getComputedStyle($('#wc')).right)-26;
+  const low=small?Math.acos(W*.43/(R+step*7.3))*180/Math.PI:Math.max(58,Math.acos(Math.min(1,edge/(R+step*7.3)))*180/Math.PI);
+  const span={48:[89,86],49:[86.5,83],50:[83.5,79],51:[80,low],38:small?[153,146]:[162,155]};
+  for(const key in rows){const row=rows[key];row.forEach((b,i)=>{
+    const[a0,a1]=span[b[0]],t=(i+.5)/row.length,off=row.length>1?0:(b[1]%2?.16:-.16);
+    const[x,y]=P(R+step*(b[1]-3)+(row.length>1?(i%2?.28:-.28)*step:0),a0+(a1-a0)*Math.min(1,Math.max(0,t+off))),z=small?.56:Math.min(1,step/26);
+    const mark=k==='p'?`<path fill="#ffd873" d="M0-13C1.6-3 3-1.6 13 0 3 1.6 1.6 3 0 13-1.6 3-3 1.6-13 0-3-1.6-1.6-3 0-13Z"/>`
+      :`<path class="b" fill="none" stroke="#141a44" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M-14-5C-9-10-3-7 0 1 3-7 9-10 14-5"/>`;
+    o+=`<a href="#${b[3]}" data-l="${b[0]}" aria-label="${b[2]}, ${b[1]}x-great-grandfather"><title>${b[2]}, ${b[1]}x-great-grandfather</title><g transform="translate(${f(x)} ${f(y)}) scale(${f(z)})"><rect x="-17" y="-15" width="34" height="30" fill="transparent"/>${mark}</g></a>`})}
+  svg.innerHTML=o;
+  if(k==='c'){const s=$('#ship'),w=small?Math.min(W*.34,190):Math.min(W*.30,R*.44);s.style.width=w+'px';s.style.height=w*190/220+'px';
+    s.style.left=f(rr[2]+(W-rr[2])*(small?.52:.55)-w/2)+'px';s.style.top=f(hy-w*.76)+'px';
+    const c=$('#cole');c.style.top=f(hy-rr[0]*.64)+'px';c.style.fontSize=f(Math.max(17,rr[0]*.40))+'px'}
+  if(k==='p')wrap={R,hy,W};
+  if(k==='p')hug();
+  mark(k);
+}
+// the words on the moon side follow the moon's edge
+function hug(){
+  const box=$('#wp'),i=box.querySelector('i');if(!i||!wrap||narrow.matches){box.style.fontSize='';return}
+  const{R,hy,W}=wrap,w=box.clientWidth,x0=box.offsetLeft,y0=box.offsetTop,q=R+24,pt=[];
+  for(let y=0;y<=700;y+=10){const up=hy-y0-y,x=up>=q?w:W-Math.sqrt(q*q-Math.max(0,up)**2)-x0;pt.push(`${Math.max(0,Math.min(w,x)).toFixed(0)}px ${y}px`)}
+  i.style.shapeOutside=`polygon(${pt.join(',')},${w}px 700px,${w}px 0px)`;
+  // the longest lives get slightly smaller type when the window is short, to stay clear of the stars
+  const top=Math.min(...[...document.querySelectorAll('#fp a path')].map(a=>a.getBoundingClientRect().top));
+  for(const s of[16,15.5,15,14.5,14]){box.style.fontSize=s+'px';if(box.lastElementChild.getBoundingClientRect().bottom<top)break}
+}
+function mark(k){
+  const svg=$(k==='p'?'#fp':'#fc'),n=sel[k],line=[];for(let i=n;i>1;i>>=1)line.push(i);
+  svg.querySelectorAll('g[data-n]').forEach(g=>{const m=+g.dataset.n;g.classList.toggle('on',line.includes(m));g.classList.toggle('pick',m===n);g.setAttribute('aria-pressed',m===n)});
+  svg.querySelectorAll('a[data-l]').forEach(a=>a.classList.toggle('lit',+a.dataset.l===n));
+}
+function show(n){
+  const k=sideOf(n);sel[k]=n;
+  const li=$(`.two li[data-n="${n}"]`),box=$(k==='p'?'#wp':'#wc');
+  box.replaceChildren();
+  const add=(t,c,txt)=>{const x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;box.append(x);return x};
+  if(k==='p')add('i','').setAttribute('aria-hidden','true');
+  add('h3','',li.querySelector('h4').textContent);
+  add('p','rel',n%2?REL[gen(n)].replace(/father$/i,m=>m[0]==='F'?'Mother':'mother'):REL[gen(n)]);
+  for(const c of ['.v','.t']){const x=li.querySelector(c);if(x)box.append(x.cloneNode(true))}
+  box.classList.toggle('long',(li.querySelector('.t')?.textContent.length||0)>200);
+  const far=BACK.filter(b=>b[0]===n);
+  if(far.length){const x=add('p','f','Further back: ');far.forEach((b,i)=>{if(i)x.append(', ');const a=document.createElement('a');a.href='#'+b[3];a.textContent=b[2];x.append(a)})}
+  if(k==='p')hug();
+  mark(k);
+}
+const sky=$('.sky');
+const slide=k=>sky.scrollTo({left:k==='p'?0:sky.scrollWidth,behavior:'smooth'});
+sky.addEventListener('click',ev=>{const g=ev.target.closest('g[data-n]');if(g)show(+g.dataset.n)});
+sky.addEventListener('keydown',ev=>{const g=ev.target.closest('g[data-n]');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();show(+g.dataset.n)}});
+$('#b-p').onclick=()=>slide('p');$('#b-c').onclick=()=>slide('c');
+sky.addEventListener('scroll',()=>{const c=sky.scrollLeft>(sky.scrollWidth-sky.clientWidth)/2;$('#b-p').setAttribute('aria-pressed',!c);$('#b-c').setAttribute('aria-pressed',c)},{passive:true});
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-go]');if(a){const n=+a.dataset.go;show(n);if(narrow.matches)slide(sideOf(n))}});
+if(matchMedia('(max-width:640px)').matches)document.querySelectorAll('details').forEach(d=>d.open=false);
+show(sel.p);show(sel.c);
+const ro=new ResizeObserver(()=>{draw('p');draw('c')});ro.observe($('#fp'));
+}
+</script>
+</body>
+</html>
