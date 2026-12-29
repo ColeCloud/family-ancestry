@@ -92,6 +92,10 @@ article>p:not([class]){margin-top:8px}
 .wide h3{font-size:clamp(28px,3vw,38px)}.wide p{font-size:19px;margin-top:10px}.wide .d{margin-top:4px}
 article:target h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
 .sea{background:var(--sea);color:var(--moon);padding-top:clamp(20px,3vw,44px)}.sea .k b{color:var(--gold)}
+.map{display:block;overflow:visible;width:100%;margin-block:20px 48px}.map path[d*=Q]{fill:none;stroke-width:3;stroke-linecap:round}
+.map text{font:30px Abril,Georgia,serif;text-anchor:middle;stroke:var(--sea);stroke-width:7;paint-order:stroke}
+.ways .ico{margin:0}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 36px}
 .mass{background:var(--moon)}.mass .k b{color:var(--red)}
 .penn{background:var(--gold)}.penn .k b{color:var(--night)}
 .rev{background:var(--red);color:#fff}.rev .k b{color:#ffe1a6}
@@ -107,6 +111,7 @@ article:target h3{text-decoration:underline;text-decoration-thickness:3px;text-u
 details{border-top:1px solid #f6edcf55;margin-top:26px}
 summary{font:400 27px/1.2 Abril,Georgia,serif;padding-block:16px;cursor:pointer;list-style-position:outside}
 summary::marker{font-size:.6em;color:var(--gold)}
+img{float:left;width:96px;margin:4px 14px 8px 0;border-radius:4px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:10px}
 .two>div{padding:20px 22px}
 .two .p{background:#222a61}.two .c{background:var(--day);color:var(--ink)}
@@ -116,6 +121,8 @@ summary::marker{font-size:.6em;color:var(--gold)}
 .two .v span:not(:last-child)::after{content:". "}
 .foot{background:var(--night);color:var(--moon);padding-block:0 48px}
 .foot a{display:inline-block;padding-block:10px}
+
+@media(min-width:1000px){#wp img{position:absolute}#wp img~*{margin-left:110px}}
 
 /* phones and narrow windows: one side of the family at a time, swipe across */
 @media(max-width:999px){
@@ -136,6 +143,7 @@ body{font-size:16px}
 .cous li{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
+.map text{font-size:46px}
 .grid,.two{grid-template-columns:minmax(0,1fr)}
 .grid{gap:26px}.grid>header p{font-size:17px}
 .k b{font-size:40px}.k span{max-width:none}article h3{font-size:22px}.wide p{font-size:17px}
@@ -177,6 +185,13 @@ summary{font-size:22px;padding-block:12px}details{margin-top:0}.all header{margi
 <section class="band sea"><div class="wrap grid">
 <header class="h2w"><svg class="ico" role="img" aria-label="Cloud side"><use href="#ic"/></svg><h2>Crossing to New England</h2><p>Most of these ancestors sailed from England in the 1620s and 1630s. Each bird and star above the tree is one of these earlier ancestors. The higher it is, the further back they lived. Tap one to go to its story.</p></header>
 <article id="john-clarke"><p class="k"><b>12x</b><span>great-grandfather, through <a href="#tree" data-go="50">Winthrop Conant</a></span></p><h3>John Clarke</h3><p class="d">d. 1585</p><p>His name stands first on the grant by which the townsmen of Colyton, Devon, bought part of the manor from Henry VIII.</p></article><article id="roger-conant"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="50">Winthrop Conant</a></span></p><h3>Roger Conant</h3><p class="d">1592–1679</p><p>Led the Cape Ann settlers to Naumkeag, now Salem, Massachusetts, in 1626.</p></article><article id="stephen-bachiler"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="49">Elvira Blake</a></span></p><h3>Rev. Stephen Bachiler</h3><p class="d">about 1561–1656</p><p>Vicar of Wherwell, Hampshire. Came over in 1632, past 70, founded Hampton, New Hampshire, in 1638, and later went home to England.</p></article><article id="john-cogswell"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Cogswell</h3><p class="d">about 1592–1669</p><p>Survived the wreck of the Angel Gabriel at Pemaquid, Maine, on 15 August 1635, and settled at Ipswich, Massachusetts.</p></article><article id="john-tuttle"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Tuttle</h3><p class="d">d. 1656</p><p>Came on the Planter in 1635 and settled at Ipswich, Massachusetts, but died back across the ocean at Carrickfergus, County Antrim.</p></article><article id="john-whitney"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Whitney</h3><p class="d">1592–1673</p><p>A London merchant tailor, apprenticed in 1607. Sailed with his wife Elinor and five sons on the Elizabeth and Ann in 1635, and settled at Watertown, Massachusetts.</p></article><article id="dolor-davis"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>Dolor Davis</h3><p class="d">d. 1673</p><p>Carpenter and master-builder. Married in Kent and came over in 1634. Two Massachusetts governors, John Davis and John Davis Long, descend from him.</p></article></div></section>
+
+<section class="band sea" id="map"><div class="wrap"><h2>Where they came from</h2>
+<svg class="map" viewBox="0 0 1000 340" role="img" aria-label="Map of the four journeys across the Atlantic"><path fill="#2b7ba3" d="M0 153l15 4 15 17 -14 -3 -16 -11zM101 359l-2 -12 -11 -6 2 18 -9 0 -10 -31 -8 -9 -14 -6 -25 -57 -1 -24 4 -28 -5 -26 11 1 3 9 2 -2 -4 -17 -30 -18 -4 -9 0 -132 272 0 -9 9 -9 1 -5 4 -1 6 -8 2 -8 8 -7 11 -3 19 10 2 6 17 9 -2 40 20 18 1 1 19 5 11 10 9 5 -3 3 -10 -3 -16 -5 -5 11 -5 11 -14 -5 -15 -8 -7 8 -11 -5 -24 4 -3 24 1 17 13 11 1 2 21 11 8 10 -6 11 -16 21 34 -3 6 30 17 3 9 8 5 0 11 -29 19 -42 0 -32 34 17 -15 24 -9 6 5 -7 7 5 18 8 5 11 -2 7 -11 0 7 5 4 -37 24 -5 -1 -1 -8 12 -9 -18 2 1 3 -21 11 -4 7 -1 7 6 7 -25 7 12 0 -14 2 -6 18 -4 -6 3 11 -6 12 2 -7 -5 -12 0 10 -4 -1 5 3 3 23 -34 35 -4 13 1 8 -28 0 -6 -4 -20 4zM788 347l3 -14 16 -15 7 -17 25 6 24 -14 46 -3 8 -5 4 2 0 5 6 -2 -3 5 2 7 -1 9 -4 5 1 5 33 15 3 9 23 11 6 -7 1 -13 12 -5 0 28 -211 0zM1000 292l-6 -16 -11 -19 1 -15 -24 -18 -7 -15 -5 -2 -2 4 0 -8 -10 2 1 13 17 22 5 0 0 4 18 13 -2 4 -9 -6 -3 6 5 4 -1 5 -6 9 -3 1 3 -11 -5 -10 -22 -17 -11 -12 -2 -10 -8 -4 -16 12 -13 -3 -10 3 0 12 -15 9 -5 9 -3 8 3 6 -5 11 -10 9 -15 0 -10 7 -4 -9 -16 0 0 -14 -4 -4 5 -20 -4 -23 9 -7 41 3 3 -6 1 -20 -11 -15 -11 -4 0 -7 20 0 -3 -11 7 4 15 -8 2 -8 15 -7 6 -14 22 -5 5 -5 -5 -15 3 -15 14 -7 -2 9 4 4 -8 10 2 9 6 2 0 3 11 -4 10 7 24 -11 13 4 2 -4 9 -3 -1 -16 6 -8zM995 53l2 -10 -3 -9 6 -9 0 30zM495 174l4 -1 3 11 -2 9 -8 -2 0 -9 -8 8 -4 0 5 -5 -7 -2 -21 -3 14 -28 10 -9 3 1 -9 17 4 -3 5 2 -3 4 16 3zM816 114l-8 23 -12 6 -9 -2 5 -10 -3 -10 14 -13zM850 115l6 15 9 2 -5 9 3 6 -6 5 -42 6 16 -13 -13 -5 7 -3 -3 -6 1 -6 10 1 1 -6 -5 -7 -8 -1 -1 -10 -4 5 -4 -15 8 -19 13 0 -7 11 14 -1 -7 17 6 1 7 12zM564 59l-9 0 -10 -8 -13 0 -23 -27 -4 -14 78 0 -4 15 -11 8 3 8zM395 22l17 19 -32 -10 -8 -5 2 -3 -20 -10 -19 5 -5 -4 2 -4 77 0 9 6 4 10 -2 7zM303 23l-4 -4 -16 10 -2 -5 -9 1 6 -5 1 -10 18 0 22 13zM694 11l5 -1 62 0 -32 15 -27 -5 6 -4zM937 278l20 -1 -3 16 -18 -10zM908 250l7 -3 4 7 -1 13 -6 3zM972 70l-6 3 -7 26 -8 -1 -4 8 -7 0 -18 -41 -13 12 -9 2 -9 -5 -4 -34 41 -30 67 0 1 6 -24 16 -5 14 12 13z"/><g fill="#fff" stroke="#fff"><path d="M853 144Q620 165 381 232"/><circle cx="853" cy="144" r="5"/><circle cx="381" cy="232" r="5"/><text x="617" y="170">1630s</text></g><g fill="var(--gold)" stroke="var(--gold)"><path d="M907 189Q650 335 345 257"/><circle cx="907" cy="189" r="5"/><circle cx="345" cy="257" r="5"/><text x="640" y="268">1727</text></g><g fill="var(--gold)" stroke="var(--gold)"><path d="M811 110Q580 55 335 234"/><circle cx="811" cy="110" r="5"/><circle cx="335" cy="234" r="5"/><text x="588" y="105">1872</text></g><g fill="var(--gold)" stroke="var(--gold)"><path d="M960 57Q500 -65 34 204"/><circle cx="960" cy="57" r="5"/><circle cx="34" cy="204" r="5"/><text x="520" y="24">1890</text></g></svg>
+<ul class="ways"><li><p class="k"><b>1630s</b><svg class="ico" role="img" aria-label="Cloud side"><use href="#ic"/></svg></p><p><strong>England to Massachusetts and New Hampshire</strong></p><p><a href="#stephen-bachiler">Stephen Bachiler</a>, <a href="#dolor-davis">Dolor Davis</a>, <a href="#john-cogswell">John Cogswell</a>, <a href="#john-tuttle">John Tuttle</a> and <a href="#john-whitney">John Whitney</a></p></li>
+<li><p class="k"><b>1727</b><svg class="ico" role="img" aria-label="Mooney side"><use href="#im"/></svg></p><p><strong>Switzerland to Pennsylvania, by way of the Palatinate</strong></p><p><a href="#john-michael-pfautz">John Michael Pfautz</a></p></li>
+<li><p class="k"><b>1872</b><svg class="ico" role="img" aria-label="Mooney side"><use href="#im"/></svg></p><p><strong>County Antrim, Ireland, to western New York</strong></p><p><a href="#tree" data-go="32">James Mooney</a> and his family</p></li>
+<li><p class="k"><b>1890</b><svg class="ico" role="img" aria-label="Mooney side"><use href="#im"/></svg></p><p><strong>Dalarna, Sweden, to Reedville, Oregon</strong></p><p><a href="#tree" data-go="22">Karl Bergstrand</a></p></li></ul></div></section>
 
 <section class="band mass"><div class="wrap grid">
 <header><svg class="ico" role="img" aria-label="Cloud side"><use href="#ic"/></svg><h2>Trouble in Massachusetts</h2><p>A witch accusation, an ambush and a contested will.</p></header>
@@ -335,7 +350,7 @@ function show(n){
   add('h3','',li.querySelector('h4').textContent);
   add('p','rel',n%2?REL[gen(n)].replace(/father$/i,m=>m[0]==='F'?'Mother':'mother'):REL[gen(n)]);
   if(n>3){const line=[];for(let i=n;i>1;i>>=1)line.push(S[i][0]);add('p','f',[...line,'Cole'].join(' → '))}
-  for(const c of ['.v','.t']){const x=li.querySelector(c);if(x)box.append(x.cloneNode(true))}
+  for(const c of ['img','.v','.t']){const x=li.querySelector(c);if(x)box.append(x.cloneNode(true))}
   box.classList.toggle('long',(li.querySelector('.t')?.textContent.length||0)>200);
   const far=BACK.filter(b=>b[0]===n);
   if(far.length){const x=add('p','f','Further back: ');far.forEach((b,i)=>{if(i)x.append(', ');const a=document.createElement('a');a.href='#'+b[3];a.textContent=b[2];x.append(a)})}
