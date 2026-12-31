@@ -40,6 +40,7 @@ Nothing here loads on the live site. A finished piece copies the few lines it us
 | **Solid forms and page furniture** | |
 | `moon-raymarch.glsl` | A solid turning moon with phases and mist |
 | `seismograph.js` | Trembling needle and brass ruler for dividers |
+| `seal.js` | One seal for each ancestor, made from their number in the tree |
 | `plate-frame.js` | Numbered plate frames, `PLATE IV — 1635` |
 
 **Adding one:** keep it under 150 lines, draw nothing until asked, and copy the header style: tags, what it needs,

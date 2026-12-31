@@ -11,7 +11,7 @@ https://colecloud.github.io/family-ancestry/. There is no build step and there a
 
 ## When someone asks for ideas
 1. Make 6 to 10 sketches in `lab/sketches/`, each under 80 lines and each mixing 2 or 3 vault snippets in a different way.
-   List them in `ROUND` in `lab.html`. Do not touch the live page.
+   List them as a round in `ROUNDS` in `lab.html`. Do not touch the live page.
 2. Look at them: `node tools/shoot.js lab.html`, then open the pictures in `shots/`. Fix what looks wrong first.
 3. When a sketch wins, rewrite it as one file in `art/` with the vault lines it uses copied in, and run it through
    the `stage` function from `art-vault/stage.js`. Then delete that round's sketches.

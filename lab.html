@@ -29,21 +29,25 @@ button:focus-visible,a:focus-visible{outline:3px solid #d7371f;outline-offset:3p
 </head>
 <body>
 <h1>Sketchbook</h1>
-<nav><a id="to-round" href="#round">This round</a><a id="to-vault" href="#vault">Art vault</a></nav>
+<nav><a href="#spine">Spine and sea</a><a href="#records">Seals and records</a><a href="#vault">Art vault</a></nav>
 <div id="grid"></div>
 <div class="bar"><label>Scroll<input type="range" min="0" max="1" step=".005" value="1"></label></div>
 <dialog id="big"><canvas></canvas><h2></h2><p></p><label>Scroll<input type="range" min="0" max="1" step=".005" value="1"></label><form method="dialog"><button>Close</button></form></dialog>
 <script>
 addEventListener('hashchange',()=>location.reload());
-// This round. To start a new one, delete the files in lab/sketches and list the new names here.
-const ROUND=['vine-to-circuit','paper-spine','soundings','woven-line','current','moon-woodcut','tissue-plate','ink-bleed'];
+// The open rounds, one tab each. When a round is decided, delete its files in lab/sketches and its line here.
+// Numbers run on from one round to the next, so "number 6" always means one sketch.
+const ROUNDS={
+ spine:['vine-to-circuit','paper-spine','soundings','woven-line','current','moon-woodcut','tissue-plate','ink-bleed'],
+ records:['ink-seals','wax-seals','seal-line','crossed-out','two-places','stone-rubbing'],
+};
+const view=location.hash.slice(1) in ROUNDS||location.hash==='#vault'?location.hash.slice(1):'spine';
 const VAULT_FILES=['noise','stage','curl-flow','space-colonize','l-system','circuit-route','orbital-lobes','contour-march','truchet-weave',
  'phyllotaxis','reaction-diffusion','voronoi-glass','ink-edge','hatch-strokes','paper-grain','scallop-cut','clifford-dust','harmonograph',
- 'growth-rings','differential-growth','chladni','seismograph','plate-frame'];
+ 'growth-rings','differential-growth','chladni','seismograph','plate-frame','seal'];
 const load=src=>new Promise((ok,no)=>document.head.append(Object.assign(document.createElement('script'),{src,async:false,onload:ok,onerror:()=>no(Error('missing '+src))})));
-const wantVault=location.hash==="#vault";
-Promise.all([...VAULT_FILES.map(f=>`art-vault/${f}.js`),'lab/lab.js',...(wantVault?['lab/vault-demos.js']:ROUND.map(f=>`lab/sketches/${f}.js`))].map(load))
- .then(()=>document.fonts.ready).then(()=>LAB.start());
+Promise.all([...VAULT_FILES.map(f=>`art-vault/${f}.js`),'lab/lab.js',...(view==='vault'?['lab/vault-demos.js']:ROUNDS[view].map(f=>`lab/sketches/${f}.js`))].map(load))
+ .then(()=>document.fonts.ready).then(()=>LAB.start(view,Object.keys(ROUNDS).slice(0,Object.keys(ROUNDS).indexOf(view)).reduce((n,k)=>n+ROUNDS[k].length,1)));
 </script>
 </body>
 </html>

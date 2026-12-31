@@ -62,14 +62,14 @@ void main(){o=vec4(paint(vec2(gl_FragCoord.x,HT-gl_FragCoord.y)/K),1.);}`;
 }
 
 // page: the round of sketches, or every vault snippet with #vault
-LAB.start=()=>{
-  const vault=location.hash==="#vault",grid=document.querySelector('#grid'),big=document.querySelector('#big');
+LAB.start=(view,first=1)=>{
+  const vault=view==='vault',grid=document.querySelector('#grid'),big=document.querySelector('#big');
   const list=vault?LAB.vault:LAB.list,stages=[];
-  document.querySelector(vault?'#to-vault':'#to-round').setAttribute('aria-current','page');
+  document.querySelector(`nav a[href='#${view}']`).setAttribute('aria-current','page');
   let zoom=null;
   list.forEach((s,i)=>{
     const b=document.createElement('button'),c=document.createElement('canvas'),h=document.createElement('b'),p=document.createElement('span');
-    b.type='button';b.className='tile';h.textContent=vault?s.title:`${i+1}. ${s.title}`;p.textContent=s.uses;
+    b.type='button';b.className='tile';h.textContent=vault?s.title:`${i+first}. ${s.title}`;p.textContent=s.uses;
     c.setAttribute('aria-hidden','true');b.append(c,h,p);grid.append(b);stages.push(LAB.mount(c,s));
     b.onclick=()=>{
       zoom?.stop();const old=big.querySelector('canvas'),fresh=document.createElement('canvas');old.replaceWith(fresh);

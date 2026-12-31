@@ -49,6 +49,7 @@ demo('Solid moon','moon-raymarch.glsl','night',()=>LAB.shader(['moon-raymarch','
 demo('Needle and ruler','seismograph.js','cream',(w,h)=>{const n=V.seismograph(170),still=V.tremor(170),k=V.rulerTicks(169,{unit:56,from:1630}).filter(q=>q.x<160);for(let i=0;i<170;i++)n.push(i===60||i===120?1:0);let last=0;
   return(ctx,t)=>{n.push(Math.sin(t*.9)>.93?1:0);line(ctx,Array.from(n.trace,(v,i)=>[5+i,70+v*44]),night,1.3);line(ctx,still.map((v,i)=>[5+i,160+v*38]),red,1.3);
     ctx.fillStyle=gold;ctx.fillRect(5,224,170,42);ctx.fillStyle=night;ctx.font='11px Alegreya';ctx.beginPath();for(const q of k){ctx.rect(5+q.x,224,1.2,q.len*20);if(q.label)ctx.fillText(q.label,8+q.x,258)}ctx.fill()}});
+demo('Ancestor seals','seal.js','cream',(w,h)=>(ctx,t,s)=>{for(let i=0;i<15;i++){ctx.save();ctx.translate(32+i%3*58,34+Math.floor(i/3)*58);V.drawSeal(ctx,i+2,26,{s:Math.min(1,s*3-i*.13)});ctx.restore()}});
 demo('Plate frame','plate-frame.js','cream',(w,h)=>{const f=V.plateFrame(150,120,{number:4,year:'1635'}),g=V.plateFrame(150,120,{number:9,year:'1882'});
   return ctx=>[[f,14],[g,160]].forEach(([p,y])=>{ctx.save();ctx.translate(90,y+60);ctx.rotate(p.tilt);ctx.translate(-75,-60);V.trace(ctx,p.outer);ctx.strokeStyle=night;ctx.lineWidth=2.6;ctx.stroke();V.trace(ctx,p.inner);ctx.lineWidth=.8;ctx.stroke();ctx.fillStyle=night;ctx.textAlign='center';ctx.font='15px Abril';ctx.fillText(p.label,75,65);ctx.restore()})});
 }
