@@ -63,8 +63,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .fan a.lit path.b{fill:none;stroke:var(--red)}.fan a:hover path.b,.fan a:focus-visible path.b{fill:none;stroke:var(--red)}
 .cole{position:absolute;left:50%;transform:translateX(-50%);z-index:3;color:#fff;font:400 22px/1 Abril,Georgia,serif;pointer-events:none}
 .waves{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:2;pointer-events:none;
-background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='64'%3E%3Cpath fill='%230d4a69' d='M0 26c0-12 10-18 18-18s18 6 18 18c0-12 10-18 18-18s18 6 18 18v38H0z'/%3E%3C/svg%3E") 0 100%/72px 64px repeat-x,
-url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='64'%3E%3Cpath fill='%23146086' d='M0 18C0 6 10 0 18 0s18 6 18 18C36 6 46 0 54 0s18 6 18 18v46H0z'/%3E%3C/svg%3E") 18px 100%/72px 64px repeat-x}
+background:0 100%/72px 64px repeat-x,18px 100%/72px 64px repeat-x}
 .ship{position:absolute;z-index:1;pointer-events:none;overflow:visible}
 @media(prefers-reduced-motion:no-preference){.ship g{animation:bob 6s ease-in-out infinite alternate;transform-origin:110px 180px}
 
@@ -162,27 +161,20 @@ summary{font-size:22px;padding-block:12px}details{margin-top:0}.all header{margi
 <div class="in">
  <div class="half moon">
   <div class="scene"><svg class="fan" id="fp" role="group" aria-label="Mooney side"></svg>
-   <div class="name"><h2>Mooney</h2><p>Tap a name.</p></div><div class="waves"></div></div>
+   <div class="name"><h2>Mooney</h2><p>Tap a name.</p></div><div class="waves" data-art="art/waves.js"></div></div>
   <div class="who" id="wp" aria-live="polite"></div>
  </div>
  <div class="half cloud">
   <div class="scene"><svg class="fan" id="fc" role="group" aria-label="Cloud side"></svg>
-   <svg class="ship" id="ship" viewBox="0 0 220 190" aria-hidden="true"><g>
-    <path fill="none" stroke="#141a44" stroke-width="4" stroke-linecap="round" d="M2 114 40 142M66 146V34M114 146V14M168 124V52"/>
-    <path fill="#d7371f" d="M66 34C54 28 48 38 34 31V44C48 50 54 41 66 46zM114 14C100 7 92 19 76 11V26C92 33 100 22 114 28z"/>
-    <path fill="#fff" d="M50 52 86 50C76 62 76 74 88 84L44 86C30 74 34 60 50 52zM42 92 90 90C78 104 80 118 92 128L36 132C22 116 26 100 42 92zM96 34 136 32C126 46 126 60 138 70L90 72C76 60 80 42 96 34zM88 78 140 76C128 92 130 112 144 124L82 128C66 112 70 88 88 78zM154 68 186 66C178 80 180 92 190 102L150 106C138 94 142 76 154 68z"/>
-    <path fill="#c9e2f1" d="M76 51 86 50C76 62 76 74 88 84L76 85C68 74 68 62 76 51zM78 91 90 90C78 104 80 118 92 128L78 129C70 116 70 104 78 91zM124 33 136 32C126 46 126 60 138 70L125 71C117 60 117 46 124 33zM126 77 140 76C128 92 130 112 144 124L128 125C118 112 118 92 126 77zM176 67 186 66C178 80 180 92 190 102L179 103C171 92 170 80 176 67z"/>
-    <path fill="#141a44" d="M16 136C44 148 122 150 160 134L172 116 212 108 206 152C198 180 176 190 110 190 58 190 34 172 16 136z"/>
-    <path fill="#f3bd4b" d="M28 148C60 160 130 160 166 146L178 130 208 125 207 133 182 138 170 154C132 168 62 168 34 156z"/>
-   </g></svg>
-   <div class="name"><h2>Cloud</h2><p>Tap a name.</p></div><div class="waves"></div></div>
+   <svg class="ship" id="ship" data-art="art/ship.js" viewBox="0 0 220 190" aria-hidden="true"></svg>
+   <div class="name"><h2>Cloud</h2><p>Tap a name.</p></div><div class="waves" data-art="art/waves.js"></div></div>
   <div class="who" id="wc" aria-live="polite"></div>
  </div>
  <div class="cole" id="cole">Cole</div>
 </div>
 </section>
 
-<section class="band sea"><div class="wrap grid">
+<section class="band sea" id="crossing"><div class="wrap grid">
 <header class="h2w"><svg class="ico" role="img" aria-label="Cloud side"><use href="#ic"/></svg><h2>Crossing to New England</h2><p>Most of these ancestors sailed from England in the 1620s and 1630s. Each bird and star above the tree is one of these earlier ancestors. The higher it is, the further back they lived. Tap one to go to its story.</p></header>
 <article id="john-clarke"><p class="k"><b>12x</b><span>great-grandfather, through <a href="#tree" data-go="50">Winthrop Conant</a></span></p><h3>John Clarke</h3><p class="d">d. 1585</p><p>His name stands first on the grant by which the townsmen of Colyton, Devon, bought part of the manor from Henry VIII.</p></article><article id="roger-conant"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="50">Winthrop Conant</a></span></p><h3>Roger Conant</h3><p class="d">1592–1679</p><p>Led the Cape Ann settlers to Naumkeag, now Salem, Massachusetts, in 1626.</p></article><article id="stephen-bachiler"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="49">Elvira Blake</a></span></p><h3>Rev. Stephen Bachiler</h3><p class="d">about 1561–1656</p><p>Vicar of Wherwell, Hampshire. Came over in 1632, past 70, founded Hampton, New Hampshire, in 1638, and later went home to England.</p></article><article id="john-cogswell"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Cogswell</h3><p class="d">about 1592–1669</p><p>Survived the wreck of the Angel Gabriel at Pemaquid, Maine, on 15 August 1635, and settled at Ipswich, Massachusetts.</p></article><article id="john-tuttle"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Tuttle</h3><p class="d">d. 1656</p><p>Came on the Planter in 1635 and settled at Ipswich, Massachusetts, but died back across the ocean at Carrickfergus, County Antrim.</p></article><article id="john-whitney"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Whitney</h3><p class="d">1592–1673</p><p>A London merchant tailor, apprenticed in 1607. Sailed with his wife Elinor and five sons on the Elizabeth and Ann in 1635, and settled at Watertown, Massachusetts.</p></article><article id="dolor-davis"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>Dolor Davis</h3><p class="d">d. 1673</p><p>Carpenter and master-builder. Married in Kent and came over in 1634. Two Massachusetts governors, John Davis and John Davis Long, descend from him.</p></article></div></section>
 
@@ -193,15 +185,15 @@ summary{font-size:22px;padding-block:12px}details{margin-top:0}.all header{margi
 <li><p class="k"><b>1872</b><svg class="ico" role="img" aria-label="Mooney side"><use href="#im"/></svg></p><p><strong>County Antrim, Ireland, to western New York</strong></p><p><a href="#tree" data-go="32">James Mooney</a> and his family</p></li>
 <li><p class="k"><b>1890</b><svg class="ico" role="img" aria-label="Mooney side"><use href="#im"/></svg></p><p><strong>Dalarna, Sweden, to Reedville, Oregon</strong></p><p><a href="#tree" data-go="22">Karl Bergstrand</a></p></li></ul></div></section>
 
-<section class="band mass"><div class="wrap grid">
+<section class="band mass" id="massachusetts"><div class="wrap grid">
 <header><svg class="ico" role="img" aria-label="Cloud side"><use href="#ic"/></svg><h2>Trouble in Massachusetts</h2><p>A witch accusation, an ambush and a contested will.</p></header>
 <article id="john-gibson-jr"><p class="k"><b>9x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Gibson Jr.</h3><p class="d">about 1641–1679</p><p>In 1660 the Gibsons were sued for calling their neighbor Mary Holman a witch. John, still a minor, had to admit in court that he had “wronged and scandalously slandered” her. He died of smallpox in 1679.</p></article><article id="timothy-gibson"><p class="k"><b>8x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>Dea. Timothy Gibson</h3><p class="d">about 1679–1757</p><p>He was John’s orphaned baby. Mary Holman’s brother Abraham raised him, and in 1703 deeded him a 60-acre farm out of “my love unto and care of Timothy Gibson”.</p></article><article class="wide" id="brookfield"><h3>The Brookfield ambush</h3><p class="d">2 August 1675</p><p class="lead">Three 9x-great-grandfathers, all through <a href="#tree" data-go="51">Sophia Wetherbee</a>, rode in a treaty party of about twenty when 200 or 300 Nipmuc warriors ambushed it.</p><p><b>Shadrach Hapgood</b> was killed. <b>Capt. Thomas Wheeler</b> was badly wounded, and saved by his son. <b>Lt. Simon Davis</b> took command. Wheeler wrote <cite>A True Narrative of the Lord’s Providence</cite> about it.</p></article><article id="john-howe"><p class="k"><b>10x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>John Howe</h3><p class="d">d. 1680 or later</p><p>Kept the first public house in Marlborough, Massachusetts.</p></article><article id="samuel-ward"><p class="k"><b>9x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>Samuel Ward</h3><p class="d">1641–1729</p><p>His will calls him “well stricken in years and crazy in body, but of perfect mind and memory”. His children contested it.</p></article></div></section>
 
-<section class="band penn"><div class="wrap grid">
+<section class="band penn" id="brethren"><div class="wrap grid">
 <header><svg class="ico" role="img" aria-label="Mooney side"><use href="#im"/></svg><h2>The Pennsylvania Brethren</h2><p>Michael Pfautz led this church community, and Henry Mohler belonged to it.</p></header>
 <article id="john-michael-pfautz"><p class="k"><b>8x</b><span>great-grandfather, through <a href="#tree" data-go="38">Allen Rock</a></span></p><h3>John Michael Pfautz</h3><p>Born in Switzerland and driven by persecution to the Palatinate, says the family book of 1881. The ship lists have him on the William and Sarah in 1727.</p></article><article id="michael-pfautz"><p class="k"><b>7x</b><span>great-grandfather, through <a href="#tree" data-go="38">Allen Rock</a></span></p><h3>Michael Pfautz</h3><p class="d">1709–1769</p><p>John Michael’s son. Farmed near Lititz, and was elder of the Conestoga Brethren from 1748.</p></article><article id="henry-mohler"><p class="k"><b>7x</b><span>great-grandfather, through <a href="#tree" data-go="38">Allen Rock</a></span></p><h3>Henry Mohler</h3><p class="d">1728–1774</p><p>A member of Michael’s congregation. He left his wife wheat, rye, half a hog and three barrels of cider a year.</p></article></div></section>
 
-<section class="band rev"><div class="wrap grid">
+<section class="band rev" id="revolution"><div class="wrap grid">
 <header class="h2w"><svg class="ico" role="img" aria-label="Cloud side"><use href="#ic"/></svg><h2>The Revolutionary years</h2><p>A carpenter, a wounded minuteman, a militia lieutenant and a man lost at sea.</p></header>
 <article id="daniel-maccloud"><p class="k"><b>5x</b><span>great-grandfather, through <a href="#tree" data-go="48">Rufus Cloud</a></span></p><h3>Daniel MacCloud</h3><p class="d">about 1743–1771</p><p>The earliest confirmed Cloud. A carpenter at Pomfret, Connecticut, he “fell from a staging and survived but a few hours”. He left a widow, Mary Cleveland, and four sons.</p></article><article id="daniel-conant"><p class="k"><b>5x</b><span>great-grandfather, through <a href="#tree" data-go="50">Winthrop Conant</a></span></p><h3>Daniel Conant</h3><p class="d">about 1740–1808</p><p>Minuteman, wounded on the first day of the Revolution. The casualty list of 19 April 1775 reads “STOW: Daniel Conant, Wounded.”</p></article><article id="samuel-partridge-sr"><p class="k"><b>6x</b><span>great-grandfather, through <a href="#tree" data-go="48">Rufus Cloud</a></span></p><h3>Samuel Partridge Sr.</h3><p class="d">b. 1721 or 1722</p><p>Militia lieutenant who moved to Norwich, Vermont, about 1765. Four of his sons served in the Revolution, and one, Ephraim, died a prisoner in Canada.</p></article><article id="ephraim-hapgood"><p class="k"><b>6x</b><span>great-grandfather, through <a href="#tree" data-go="51">Sophia Wetherbee</a></span></p><h3>Ens. Ephraim Hapgood</h3><p class="d">1725–1780</p><p>Lost in a shipwreck off Maine on his way home.</p></article></div></section>
 
@@ -226,7 +218,7 @@ summary{font-size:22px;padding-block:12px}details{margin-top:0}.all header{margi
 <p>Dorothy died there on 3 September 2016, with Ed at her side. Ed died on Good Friday, 30 March 2018, at 92. They are buried at Sellersville Cemetery.</p></article>
 </div></section>
 
-<section class="band kin"><div class="wrap">
+<section class="band kin" id="cousins"><div class="wrap">
 <div class="grid"><header><svg class="ico" role="img" aria-label="Mooney side"><use href="#im"/></svg><h2>Close family</h2></header>
 <article id="james-elliott-mooney"><h3>Dr. James Elliott Mooney</h3><p class="d">1901–1968</p><p class="r">Great-granduncle</p><p>Helped plan the U.S. Antarctic program, and was a friend of Admiral Byrd. President of Beaver College and of the University of Tampa. Mount Mooney in Antarctica is named for him.</p></article><article id="miles-rock"><h3>Miles Rock</h3><p class="d">1840–1901</p><p class="r">3x-great-granduncle, brother of Allen Rock</p><p>Astronomer and engineer. Helped set up Argentina’s national observatory, observed the 1882 transit of Venus from Santiago, and led the Guatemala Boundary Commission.</p></article><article id="amy-rock-ransome"><h3>Amy Rock Ransome</h3><p class="d">1872–1942</p><p class="r">Miles’s daughter, 1st cousin 4x removed</p><p>Geologist at the U.S. Geological Survey, then a suffrage leader.</p></article></div>
 <h2 class="sm">Historical cousins</h2>
@@ -234,7 +226,7 @@ summary{font-size:22px;padding-block:12px}details{margin-top:0}.all header{margi
 <p style="margin-top:14px">“6x removed” counts the generations between the cousin and Cole.</p>
 </div></section>
 
-<section class="band all"><div class="wrap">
+<section class="band all" id="whole-tree"><div class="wrap">
 <header><h2>The whole tree</h2><p>Cole is 1. A person’s father is double their number, and their mother is double plus one, so 12’s parents are 24 and 25. A missing number means that ancestor isn’t confirmed. Living relatives are shown by name only.</p></header>
 <details open><summary>Parents</summary><div class="two"><div class="p"><svg class="ico" role="img" aria-label="Mooney side"><use href="#im"/></svg><ul><li data-n="2"><b class="no">2</b><div><h4>Paul Mooney</h4><p class="t">Living.</p></div></li></ul></div><div class="c"><svg class="ico" role="img" aria-label="Cloud side"><use href="#ic"/></svg><ul><li data-n="3"><b class="no">3</b><div><h4>Carole Cloud</h4><p class="t">Living.</p></div></li></ul></div></div></details>
 <details open><summary>Grandparents</summary><div class="two"><div class="p"><svg class="ico" role="img" aria-label="Mooney side"><use href="#im"/></svg><ul><li data-n="4"><b class="no">4</b><div><h4>Rev. Edward Rock Mooney</h4><p class="v"><span>Born 25 Aug 1925, Livonia, Livingston Co., NY</span><span>Died 30 Mar 2018, Sellersville, PA</span><span>Married 16 Jun 1956, Princeton, NJ</span></p><p class="t">Presbyterian minister at Allentown and Springfield, PA, and St. Clairsville, OH. Studied engineering at Rensselaer, then trained at Princeton Seminary (1955). <a href="#ed-and-dorothy">His story</a></p></div></li><li data-n="5"><b class="no">5</b><div><h4>Dorothy Faye Kirkwood</h4><p class="v"><span>Born 31 Mar 1926, Portland, OR</span><span>Died 3 Sep 2016, Sellersville, PA</span></p><p class="t">Studied at Princeton Seminary. <a href="#ed-and-dorothy">Her story</a></p></div></li></ul></div><div class="c"><svg class="ico" role="img" aria-label="Cloud side"><use href="#ic"/></svg><ul><li data-n="6"><b class="no">6</b><div><h4>Donald Emerson Cloud</h4><p class="v"><span>Born 9 Aug 1928</span><span>Died 2 Feb 2018</span></p><p class="t">In the 1950 census of Cook Co., IL.</p></div></li><li data-n="7"><b class="no">7</b><div><h4>Doris LaDonna Jenkins</h4></div></li></ul></div></div></details>
@@ -245,6 +237,14 @@ summary{font-size:22px;padding-block:12px}details{margin-top:0}.all header{margi
 </main>
 <footer class="band foot"><div class="wrap"><a href="#tree">Back to the moon and the cloud</a></div></footer>
 
+<script src="art/night-sky.js"></script>
+<script src="art/moon.js"></script>
+<script src="art/star.js"></script>
+<script src="art/day-sky.js"></script>
+<script src="art/cloud.js"></script>
+<script src="art/bird.js"></script>
+<script src="art/ship.js"></script>
+<script src="art/waves.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
@@ -260,6 +260,11 @@ let wrap,go=0,seed=7;const sail=()=>$('#ship').style.translate=-go*Math.min(1,sc
 // angle of a wedge, in degrees: 180 is the left horizon, 90 straight up, 0 the right horizon
 const arc=n=>{const g=gen(n),w=180/2**g,i=n-2**g;return[180-i*w,180-(i+1)*w]};
 
+// the drawings live in /art, one small file each. The id and data-art tell inspect mode which file to name
+const piece=(id,file,svg)=>`<g id="${id}" data-art="art/${file}.js">${svg}</g>`;
+$('#ship').innerHTML=ART.ship;
+document.querySelectorAll('.waves').forEach(w=>w.style.backgroundImage=ART.waves.join());
+
 function draw(k){
   const svg=$(k==='p'?'#fp':'#fc'), W=svg.clientWidth, H=svg.clientHeight, small=narrow.matches;
   if(!W)return;
@@ -270,20 +275,9 @@ function draw(k){
   const P=(r,a)=>[cx+r*Math.cos(a*Math.PI/180),hy-r*Math.sin(a*Math.PI/180)], p=(r,a)=>P(r,a).map(f).join(' ');
   const mine=Object.keys(S).map(Number).filter(n=>sideOf(n)===k);
   let o='';
-  seed=k==='p'?11:5;
-  // sky: pale rings, one for each two generations further back
-  for(let i=9;i>0;i-=2.25)o+=`<circle cx="${cx}" cy="${hy}" r="${f(R+step*i)}" fill="${k==='p'?'#8f9dff':'#fff'}" opacity="${k==='p'?.045:.09}"/>`;
-  if(k==='p'){
-    for(let i=0;i<70;i++){const x=rnd()*W,y=rnd()*hy*.92,q=rnd();if(x<W*.72&&y<(small?96:hy*.6))continue;
-      o+=`<circle${i%3?'':' class="tw"'} cx="${f(x)}" cy="${f(y)}" r="${f(.7+q*1.1)}" fill="#f6edcf" opacity="${f(.35+q*.5)}"/>`}
-    // the unlit part of the moon: ancestors not confirmed
-    o+=`<path d="M${cx} ${hy}L${p(R,180)}A${R} ${R} 0 0 1 ${p(R,90)}Z" fill="#2a326f"/>`;
-    [[.90,162,.040],[.94,130,.045],[.88,124,.022],[.95,165.5,.016],[.87,132,.014]].forEach(([r,a,s])=>{const[x,y]=P(r*R,a);o+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(s*R)}" fill="#222960"/><circle cx="${f(x+s*R*.18)}" cy="${f(y+s*R*.18)}" r="${f(s*R*.8)}" fill="#313a7d"/>`});
-  }else{
-    // far clouds
-    const puff=(x,y,s,c)=>`<path transform="translate(${f(x)} ${f(y)}) scale(${s})" fill="${c}" d="M0 0a17 17 0 0 1 3-33 26 26 0 0 1 47-9 22 22 0 0 1 36 10 17 17 0 0 1 6 32z"/>`;
-    o+=puff(W*.72,hy-R*.30,small?.75:1.5,'#8fcdef')+puff(W*.5,hy-R*.06,small?.7:1.35,'#a4d7f3')+(small?'':puff(W*.86,hy-R*.62,1,'#8fcdef'));
-  }
+  seed=11;
+  const slot={W,H,cx,hy,R,step,rr,small,rnd,f,P,p,gen,arc}; // everything a drawing in /art may use
+  o+=k==='p'?piece('hero-night-sky','night-sky',ART.nightSky(slot)):piece('hero-day-sky','day-sky',ART.daySky(slot));
   const cell=(n,shape,tone,shadow='')=>{
     const g=gen(n),[a0,a1]=arc(n),am=(a0+a1)/2-(n===32?.9:0),[gv,sn0]=S[n],sn=small?sn0.replace(/ [JS]r\.$/,''):sn0,one=small&&g>3||!sn||n===32&&R<500;
     const rm=(rr[g]+rr[g-1])/2+(k==='c'?(g<5?(small?3:6):7):0),[x,y]=P(rm,am);
@@ -291,33 +285,21 @@ function draw(k){
     const rot=g>3?(k==='p'?180-am:-am):0, L=fs*1.02;
     const tx=one?`<tspan x="0" y="${f(fs*.32)}">${gv}</tspan>`:`<tspan x="0" y="${f(-L*.5+fs*.32)}">${gv}</tspan><tspan x="0" y="${f(L*.5+fs*.32)}">${sn}</tspan>`;
     return`<g role="button" tabindex="0" data-n="${n}" aria-label="${gv} ${sn}">${shadow}<path class="s" fill="${tone}" stroke="${k==='p'?'#cdbf92':'#a9d2ea'}" stroke-width="1.2" d="${shape}"/><text transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})" font-size="${f(fs)}" font-weight="${g<4?700:400}">${tx}</text></g>`};
-  if(k==='p'){
-    const tone=['','#fff9e4','#faf1d5','#f4e9c6','#eee1b8','#f6edcf'];
-    mine.sort((a,b)=>b-a).forEach(n=>{const g=gen(n),[a0,a1]=arc(n),r=rr[g],q=rr[g-1];
-      o+=cell(n,`M${p(q,a0)}L${p(r,a0)}A${f(r)} ${f(r)} 0 0 1 ${p(r,a1)}L${p(q,a1)}A${f(q)} ${f(q)} 0 0 0 ${p(q,a0)}Z`,tone[g])});
-    // craters, over the wedges but under nothing that needs reading
-    [[.245,101,.017],[.235,169,.013],[.40,139,.022],[.405,96,.014],[.36,175,.013],[.585,158,.020],[.50,134.5,.013],[.60,112.5,.015],[.595,92,.011],[.79,123.7,.012],[.80,101.2,.011],[.815,146.2,.012],[.98,151.8,.010],[.98,106.9,.010]].forEach(([r,a,s])=>{
-      const[x,y]=P(r*R,a);o+=`<g pointer-events="none" opacity=".8"><circle cx="${f(x)}" cy="${f(y)}" r="${f(s*R)}" fill="#cdbf92" opacity=".55"/><path d="M${f(x-s*R)} ${f(y)}A${f(s*R)} ${f(s*R)} 0 0 1 ${f(x+s*R)} ${f(y)}A${f(s*R*1.25)} ${f(s*R*1.25)} 0 0 0 ${f(x-s*R)} ${f(y)}Z" fill="#a8986a" opacity=".6"/></g>`});
-  }else{
-    // each generation is a layer of cut paper cloud, laid over the one behind it
-    const tone=['','#d3eaf8','#e2f1fb','#edf7fd','#f7fbfe','#ffffff'],bumps=[0,4,3,2,1,1];
-    const puffy=(n,r)=>{const g=gen(n),[a0,a1]=arc(n),m=bumps[g];let d=`M${cx} ${hy}L${p(r,a0)}`;
-      for(let i=1;i<=m;i++){const c=2*r*Math.sin((a0-a1)/m/2*Math.PI/180);d+=`A${f(c*.56)} ${f(c*.56)} 0 0 1 ${p(r,a0+(a1-a0)*i/m)}`}return d+'Z'};
-    mine.sort((a,b)=>b-a).forEach(n=>{const g=gen(n),r=rr[g]-(small?3:6);
-      o+=cell(n,puffy(n,r),tone[g],`<path d="${puffy(n,r+(small?3:6))}" fill="#a9d2ea"/>`)});
-  }
+  mine.sort((a,b)=>b-a);
+  o+=k==='p'?piece('hero-moon','moon',ART.moon(slot,mine,cell)):piece('hero-cloud','cloud',ART.cloud(slot,mine,cell));
   o+=`<path d="M${cx} ${hy}L${p(rr[0],k==='p'?180:90)}A${rr[0]} ${rr[0]} 0 0 1 ${p(rr[0],k==='p'?90:0)}Z" fill="var(--red)"/>`;
   // earlier ancestors: a bird or a star each, one step out for every generation
   const rows={};BACK.filter(b=>sideOf(b[0])===k).forEach(b=>(rows[b[0]+'-'+b[1]]??=[]).push(b));
   const edge=small?0:W-parseFloat(getComputedStyle($('#wc')).width)-parseFloat(getComputedStyle($('#wc')).right)-34;
   const low=small?Math.acos(W*.43/(R+step*7.3))*180/Math.PI:Math.max(58,Math.acos(Math.min(1,edge/(R+step*7.3)))*180/Math.PI);
   const span={48:[89,86],49:[86.5,83],50:[83.5,79],51:[80,low],38:small?[153,146]:[162,155]};
+  let marks='';
   for(const key in rows){const row=rows[key];row.forEach((b,i)=>{
     const[a0,a1]=span[b[0]],t=(i+.5)/row.length,off=row.length>1?0:(b[1]%2?.16:-.16);
     const[x,y]=P(R+step*(b[1]-3)+(row.length>1?(i%2?.28:-.28)*step:0),a0+(a1-a0)*Math.min(1,Math.max(0,t+off))),z=small?.56:Math.min(1,step/26);
-    const mark=k==='p'?`<path fill="#ffd873" d="M0-13C1.6-3 3-1.6 13 0 3 1.6 1.6 3 0 13-1.6 3-3 1.6-13 0-3-1.6-1.6-3 0-13Z"/>`
-      :`<path class="b" fill="none" stroke="#141a44" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M-14-5C-9-10-3-7 0 1 3-7 9-10 14-5"/>`;
-    o+=`<a href="#${b[3]}" data-l="${b[0]}" aria-label="${b[2]}, ${b[1]}x-great-grandfather"><title>${b[2]}, ${b[1]}x-great-grandfather</title><g transform="translate(${f(x)} ${f(y)}) scale(${f(z)})"><rect x="-17" y="-15" width="34" height="30" fill="transparent"/>${mark}</g></a>`})}
+    const mark=k==='p'?ART.star:ART.bird;
+    marks+=`<a href="#${b[3]}" data-l="${b[0]}" aria-label="${b[2]}, ${b[1]}x-great-grandfather"><title>${b[2]}, ${b[1]}x-great-grandfather</title><g transform="translate(${f(x)} ${f(y)}) scale(${f(z)})"><rect x="-17" y="-15" width="34" height="30" fill="transparent"/>${mark}</g></a>`})}
+  o+=k==='p'?piece('hero-stars','star',marks):piece('hero-birds','bird',marks);
   svg.innerHTML=o;
   if(k==='c'){const s=$('#ship'),w=small?Math.min(W*.34,190):Math.min(W*.30,R*.44);s.style.width=w+'px';s.style.height=w*190/220+'px';
     s.style.left=f(W-w-W*.02)+'px';go=Math.max(0,W*.98-w-rr[2]*1.04);sail();s.style.top=f(hy-w*.76)+'px';
@@ -367,6 +349,8 @@ document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-go]');i
 if(matchMedia('(max-width:640px)').matches)document.querySelectorAll('details').forEach(d=>d.open=false);
 show(sel.p);show(sel.c);
 const ro=new ResizeObserver(()=>{draw('p');draw('c')});ro.observe($('#fp'));
+// add ?inspect to the address to tap any drawing and copy its name. Visitors never load this
+if(/[?&]inspect\b/.test(location.search))document.head.append(Object.assign(document.createElement('script'),{src:'lab/inspect.js'}));
 }
 </script>
 </body>
