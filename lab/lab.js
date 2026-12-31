@@ -61,9 +61,9 @@ void main(){o=vec4(paint(vec2(gl_FragCoord.x,HT-gl_FragCoord.y)/K),1.);}`;
   };
 }
 
-// page: the round of sketches, or every vault snippet with ?vault
+// page: the round of sketches, or every vault snippet with #vault
 LAB.start=()=>{
-  const vault=new URLSearchParams(location.search).has('vault'),grid=document.querySelector('#grid'),big=document.querySelector('#big');
+  const vault=location.hash==="#vault",grid=document.querySelector('#grid'),big=document.querySelector('#big');
   const list=vault?LAB.vault:LAB.list,stages=[];
   document.querySelector(vault?'#to-vault':'#to-round').setAttribute('aria-current','page');
   let zoom=null;

@@ -29,18 +29,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #d7371f;outline-offset:3p
 </head>
 <body>
 <h1>Sketchbook</h1>
-<nav><a id="to-round" href="lab.html">This round</a><a id="to-vault" href="lab.html?vault">Art vault</a></nav>
+<nav><a id="to-round" href="#round">This round</a><a id="to-vault" href="#vault">Art vault</a></nav>
 <div id="grid"></div>
 <div class="bar"><label>Scroll<input type="range" min="0" max="1" step=".005" value="1"></label></div>
 <dialog id="big"><canvas></canvas><h2></h2><p></p><label>Scroll<input type="range" min="0" max="1" step=".005" value="1"></label><form method="dialog"><button>Close</button></form></dialog>
 <script>
+addEventListener('hashchange',()=>location.reload());
 // This round. To start a new one, delete the files in lab/sketches and list the new names here.
 const ROUND=['vine-to-circuit','paper-spine','soundings','woven-line','current','moon-woodcut','tissue-plate','ink-bleed'];
 const VAULT_FILES=['noise','stage','curl-flow','space-colonize','l-system','circuit-route','orbital-lobes','contour-march','truchet-weave',
  'phyllotaxis','reaction-diffusion','voronoi-glass','ink-edge','hatch-strokes','paper-grain','scallop-cut','clifford-dust','harmonograph',
  'growth-rings','differential-growth','chladni','seismograph','plate-frame'];
 const load=src=>new Promise((ok,no)=>document.head.append(Object.assign(document.createElement('script'),{src,async:false,onload:ok,onerror:()=>no(Error('missing '+src))})));
-const wantVault=new URLSearchParams(location.search).has('vault');
+const wantVault=location.hash==="#vault";
 Promise.all([...VAULT_FILES.map(f=>`art-vault/${f}.js`),'lab/lab.js',...(wantVault?['lab/vault-demos.js']:ROUND.map(f=>`lab/sketches/${f}.js`))].map(load))
  .then(()=>document.fonts.ready).then(()=>LAB.start());
 </script>

@@ -1,4 +1,4 @@
-// One small demo per vault snippet, for lab.html?vault. Each shows the plain behavior, not a finished piece.
+// One small demo per vault snippet, for lab.html#vault. Each shows the plain behavior, not a finished piece.
 {
 const {night,red,gold,sea,cream,day,white,shade}=LAB.ink,V=VAULT;
 const line=(ctx,p,c=night,w=1.4)=>{ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineJoin=ctx.lineCap='round';ctx.stroke()};

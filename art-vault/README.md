@@ -1,7 +1,7 @@
 # Art vault
 
 Small pieces of math, one behavior per file. Read this list, then open only the 2 or 3 files you need.
-See them all moving at `lab.html?vault`.
+See them all moving at `lab.html#vault`.
 
 Each `.js` file adds functions to `window.VAULT`. Each `.glsl` file is a set of functions to paste above `main`.
 Nothing here loads on the live site. A finished piece copies the few lines it uses into its own file in `/art`.
