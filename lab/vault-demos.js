@@ -52,4 +52,8 @@ demo('Needle and ruler','seismograph.js','cream',(w,h)=>{const n=V.seismograph(1
 demo('Ancestor seals','seal.js','cream',(w,h)=>(ctx,t,s)=>{for(let i=0;i<15;i++){ctx.save();ctx.translate(32+i%3*58,34+Math.floor(i/3)*58);V.drawSeal(ctx,i+2,26,{s:Math.min(1,s*3-i*.13)});ctx.restore()}});
 demo('Plate frame','plate-frame.js','cream',(w,h)=>{const f=V.plateFrame(150,120,{number:4,year:'1635'}),g=V.plateFrame(150,120,{number:9,year:'1882'});
   return ctx=>[[f,14],[g,160]].forEach(([p,y])=>{ctx.save();ctx.translate(90,y+60);ctx.rotate(p.tilt);ctx.translate(-75,-60);V.trace(ctx,p.outer);ctx.strokeStyle=night;ctx.lineWidth=2.6;ctx.stroke();V.trace(ctx,p.inner);ctx.lineWidth=.8;ctx.stroke();ctx.fillStyle=night;ctx.textAlign='center';ctx.font='15px Abril';ctx.fillText(p.label,75,65);ctx.restore()})});
+demo('Stipple','poisson-disc.js','cream',(w,h)=>{const g=V.poissonDisc(w-20,h-20,3.4,{rnd:V.rng(5),gapAt:(x,y)=>1+3.4*V.smooth(20,130,Math.hypot(x-60,y-90))});
+  return(ctx,t,s)=>{ctx.beginPath();g.slice(0,Math.ceil(g.length*s)).forEach(([x,y])=>{ctx.moveTo(x+11.2,y+10);ctx.arc(x+10,y+10,1.2,0,7)});ctx.fillStyle=night;ctx.fill()}});
+demo('Photo dots','atkinson.js','cream',(w,h)=>{const c=w>>1,r=h>>1,g=new Float32Array(c*r);for(let y=0;y<r;y++)for(let x=0;x<c;x++){const a=(x-c/2)/34,b=(y-r/2)/34,z=1-a*a-b*b;g[y*c+x]=z>0?Math.max(.04,(-a*.55-b*.6+Math.sqrt(z)*.6)):.82+.16*V.fbm(x*.05,y*.05,3)}
+  const d=V.atkinson(g,c,r);return ctx=>{ctx.beginPath();d.forEach((v,i)=>v&&ctx.rect(i%c*2,Math.floor(i/c)*2,2,2));ctx.fillStyle=night;ctx.fill()}});
 }

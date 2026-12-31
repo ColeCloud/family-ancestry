@@ -42,7 +42,7 @@ const server=http.createServer((q,r)=>{
   }else{
     fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
     const p=await open(page0);if(motion)await p.waitForTimeout(3000);
-    const wide=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(wide>0){bad++;console.log(`TOO WIDE by ${wide}px: the page scrolls sideways`)}
+    const wide=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);if(wide>0){bad++;console.log(`TOO WIDE by ${wide}px: the page scrolls sideways`)}
     if(only)await p.locator(only).screenshot({path:path.join(out,'only.png')});
     else{
       const total=await p.evaluate(()=>document.documentElement.scrollHeight),n=Math.min(max,Math.ceil(total/height));

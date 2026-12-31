@@ -4,12 +4,13 @@ Small pieces of math, one behavior per file. Read this list, then open only the 
 See them all moving at `lab.html#vault`.
 
 Each `.js` file adds functions to `window.VAULT`. Each `.glsl` file is a set of functions to paste above `main`.
-Nothing here loads on the live site. A finished piece copies the few lines it uses into its own file in `/art`.
+A scene in `/art` names the files it needs, and `art/scenes.js` loads them when the reader is nearly there.
 
 | File | What it makes |
 | --- | --- |
 | `noise.js` | Seeded random numbers and smooth noise. Several others need it. |
 | `stage.js` | Puts a canvas on screen within the phone budget. Every moving piece uses it. |
+| `shader.js` | Runs the `.glsl` files on one shared WebGL context, copied onto ordinary canvases. |
 | **Growing things** | |
 | `space-colonize.js` | Branches that search for light: vines, veins, roots |
 | `l-system.js` | Ferns, bushes and lace from a one-line rule |
@@ -34,6 +35,8 @@ Nothing here loads on the live site. A finished piece copies the few lines it us
 | `hatch-strokes.js` | Pen hatching inside any outline |
 | `hatch-dither.glsl` | Woodcut lines, swelling lines and dot screens |
 | `ink-edge.js` | Hand-cut wobble and worn edges |
+| `poisson-disc.js` | Evenly scattered dots: stipple, fog, stars, counting noise |
+| `atkinson.js` | 1-bit dots for old photos, like an early Macintosh |
 | `paper-grain.js` | One small repeating tile of paper |
 | `scallop-cut.js` | The site's own cut paper: clouds, waves, leaves |
 | `papercut-sdf.glsl` | Cut paper and melting shapes in a shader |

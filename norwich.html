@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Norwich, Vermont · Cloud and Mooney family tree</title>
+<meta name="description" content="Who in the Cloud and Mooney families lived in Norwich, Vermont, and tonight’s sky above it.">
+<meta name="theme-color" content="#141a44">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="place.css">
+</head>
+<body class="cloud">
+<header id="place-sky" data-art="art/place-sky.js"><canvas data-scene="place-sky" data-town="norwich" aria-hidden="true"></canvas>
+<a class="back" href="index.html#map">Back to the map</a>
+<h1 style="view-transition-name:town-norwich">Norwich</h1><p>Vermont</p></header>
+<main>
+<p class="sky" id="sky-line">The stars above are the ones over Norwich at nine this evening.</p>
+<p class="lead">Samuel Partridge Sr. moved here about 1765. Nearly ninety years later Charles Cloud was born here.</p>
+<ul class="people"><li><a href="index.html#p24"><i class="seal" data-seal="24"></i><span><b>Charles Emerson Cloud</b>Born here on 10 August 1852</span></a></li></ul>
+<h2>Their stories</h2><ul class="more"><li><a href="index.html#samuel-partridge-sr">Samuel Partridge Sr., militia lieutenant</a></li><li><a href="index.html#cousins">Capt. Alden Partridge, founder of what became Norwich University</a></li></ul>
+</main>
+<nav aria-label="Other towns"><a href="doonbought.html" style="view-transition-name:town-doonbought">Doonbought</a><a href="hedemora.html" style="view-transition-name:town-hedemora">Hedemora</a><a href="acton.html" style="view-transition-name:town-acton">Acton</a><a href="lancaster.html" style="view-transition-name:town-lancaster">Lancaster</a><a href="reedville.html" style="view-transition-name:town-reedville">Reedville</a></nav>
+<script src="art/stars.js"></script>
+<script src="art/sky-math.js"></script>
+<script src="art/scenes.js"></script>
+<script>
+{
+const k='norwich',[name,lat,lon]=ART.towns[k],{moon}=ART.skyAt(ART.tonight(lon),lat,lon);
+document.querySelector('#sky-line').textContent+=` The moon is ${moon.name}, ${Math.round(moon.lit*100)}% lit, and it is ${moon.alt>0?'up':'below the horizon'}.`;
+try{localStorage.town=k}catch{}                           // the front page then shows this town's sky too
+ART.stamp(document);
+}
+</script>
+</body>
+</html>

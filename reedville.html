@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reedville, Oregon · Cloud and Mooney family tree</title>
+<meta name="description" content="Who in the Cloud and Mooney families lived in Reedville, Oregon, and tonight’s sky above it.">
+<meta name="theme-color" content="#141a44">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="place.css">
+</head>
+<body class="moon">
+<header id="place-sky" data-art="art/place-sky.js"><canvas data-scene="place-sky" data-town="reedville" aria-hidden="true"></canvas>
+<a class="back" href="index.html#map">Back to the map</a>
+<h1 style="view-transition-name:town-reedville">Reedville</h1><p>Oregon</p></header>
+<main>
+<p class="sky" id="sky-line">The stars above are the ones over Reedville at nine this evening.</p>
+<p class="lead">Karl Bergstrand came here from Sweden in 1890. His daughter Ida later raised three children here through the Depression, and one of them was Dorothy.</p>
+<ul class="people"><li><a href="index.html#p22"><i class="seal" data-seal="22"></i><span><b>Karl Fredrik Bergstrand</b>Came here in 1890</span></a></li><li><a href="index.html#p11"><i class="seal" data-seal="11"></i><span><b>Ida Bergstrand</b>His daughter, born in Oregon in 1894</span></a></li><li><a href="index.html#p5"><i class="seal" data-seal="5"></i><span><b>Dorothy Faye Kirkwood</b>Ida’s daughter, 1926–2016</span></a></li></ul>
+<h2>Their stories</h2><ul class="more"><li><a href="index.html#ed-and-dorothy">Ed and Dorothy Mooney</a></li></ul>
+</main>
+<nav aria-label="Other towns"><a href="doonbought.html" style="view-transition-name:town-doonbought">Doonbought</a><a href="hedemora.html" style="view-transition-name:town-hedemora">Hedemora</a><a href="norwich.html" style="view-transition-name:town-norwich">Norwich</a><a href="acton.html" style="view-transition-name:town-acton">Acton</a><a href="lancaster.html" style="view-transition-name:town-lancaster">Lancaster</a></nav>
+<script src="art/stars.js"></script>
+<script src="art/sky-math.js"></script>
+<script src="art/scenes.js"></script>
+<script>
+{
+const k='reedville',[name,lat,lon]=ART.towns[k],{moon}=ART.skyAt(ART.tonight(lon),lat,lon);
+document.querySelector('#sky-line').textContent+=` The moon is ${moon.name}, ${Math.round(moon.lit*100)}% lit, and it is ${moon.alt>0?'up':'below the horizon'}.`;
+try{localStorage.town=k}catch{}                           // the front page then shows this town's sky too
+ART.stamp(document);
+}
+</script>
+</body>
+</html>

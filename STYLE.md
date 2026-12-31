@@ -11,7 +11,7 @@ Every new visual obeys these, however strange its math. The values come from the
 ## Light and hand
 - One light, from the upper left. Shade and paper shadows fall to the lower right, 2 to 4 px, with hard edges.
 - Edges look cut or carved: wobble up to 2 px. Lines are 1 to 3 px, with round ends.
-- Paper grain is 4% or less, baked into one small tile at load. The live site has none today, so it only comes in with new pieces.
+- Paper grain is 4% or less, baked into one small tile at load.
 - Off-kilter on purpose: tilt pictures and stamps up to 2 degrees. Text, columns, dates and type sizes never drift.
 
 ## Each era has its own grammar
@@ -27,10 +27,12 @@ Every new visual obeys these, however strange its math. The values come from the
 ## Phone budget
 - One full-width shader on screen at a time, or up to three small canvases. One WebGL context for the page.
 - Pixel density capped at 1.5, about 30 frames a second, stopped when off screen. `art-vault/stage.js` does all of this.
-- No libraries on the live site. A finished piece is one file in `/art`, about 100 lines and under 8 KB.
+- No libraries on the live site. A finished piece is one file in `/art`, about 100 lines and under 8 KB, loaded when the reader is nearly there.
+- Use `moves:false` for a drawing that only follows the scroll. It costs nothing while the page is still.
 - SVG filters only on things that never move.
 
 ## Reading comes first
 - Decoration has `pointer-events: none` and `aria-hidden="true"`. A swipe always scrolls.
 - Nothing moves behind or within 18 px of a paragraph. Body text is at least 16 px and keeps strong contrast.
+- Every drawing of something nobody recorded says so in its caption.
 - With reduced motion on, show one finished still frame that looks complete. Family facts never depend on the art.

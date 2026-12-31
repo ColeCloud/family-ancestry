@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Doonbought, County Antrim, Ireland · Cloud and Mooney family tree</title>
+<meta name="description" content="Who in the Cloud and Mooney families lived in Doonbought, County Antrim, Ireland, and tonight’s sky above it.">
+<meta name="theme-color" content="#141a44">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="place.css">
+</head>
+<body class="moon">
+<header id="place-sky" data-art="art/place-sky.js"><canvas data-scene="place-sky" data-town="doonbought" aria-hidden="true"></canvas>
+<a class="back" href="index.html#map">Back to the map</a>
+<h1 style="view-transition-name:town-doonbought">Doonbought</h1><p>County Antrim, Ireland</p></header>
+<main>
+<p class="sky" id="sky-line">The stars above are the ones over Doonbought at nine this evening.</p>
+<p class="lead">James Mooney farmed here, in Dunaghy parish. He was its only Mooney landholder about 1860. The family left for western New York in 1872.</p>
+<ul class="people"><li><a href="index.html#p32"><i class="seal" data-seal="32"></i><span><b>James Mooney</b>Farmer, born about 1823–25</span></a></li><li><a href="index.html#p33"><i class="seal" data-seal="33"></i><span><b>Jane</b>His wife, born in Ireland</span></a></li><li><a href="index.html#p16"><i class="seal" data-seal="16"></i><span><b>Edward S. Mooney Sr.</b>Their son, born here in August 1860</span></a></li></ul>
+
+</main>
+<nav aria-label="Other towns"><a href="hedemora.html" style="view-transition-name:town-hedemora">Hedemora</a><a href="norwich.html" style="view-transition-name:town-norwich">Norwich</a><a href="acton.html" style="view-transition-name:town-acton">Acton</a><a href="lancaster.html" style="view-transition-name:town-lancaster">Lancaster</a><a href="reedville.html" style="view-transition-name:town-reedville">Reedville</a></nav>
+<script src="art/stars.js"></script>
+<script src="art/sky-math.js"></script>
+<script src="art/scenes.js"></script>
+<script>
+{
+const k='doonbought',[name,lat,lon]=ART.towns[k],{moon}=ART.skyAt(ART.tonight(lon),lat,lon);
+document.querySelector('#sky-line').textContent+=` The moon is ${moon.name}, ${Math.round(moon.lit*100)}% lit, and it is ${moon.alt>0?'up':'below the horizon'}.`;
+try{localStorage.town=k}catch{}                           // the front page then shows this town's sky too
+ART.stamp(document);
+}
+</script>
+</body>
+</html>

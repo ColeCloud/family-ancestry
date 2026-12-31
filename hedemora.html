@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hedemora, Dalarna, Sweden · Cloud and Mooney family tree</title>
+<meta name="description" content="Who in the Cloud and Mooney families lived in Hedemora, Dalarna, Sweden, and tonight’s sky above it.">
+<meta name="theme-color" content="#141a44">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="place.css">
+</head>
+<body class="moon">
+<header id="place-sky" data-art="art/place-sky.js"><canvas data-scene="place-sky" data-town="hedemora" aria-hidden="true"></canvas>
+<a class="back" href="index.html#map">Back to the map</a>
+<h1 style="view-transition-name:town-hedemora">Hedemora</h1><p>Dalarna, Sweden</p></header>
+<main>
+<p class="sky" id="sky-line">The stars above are the ones over Hedemora at nine this evening.</p>
+<p class="lead">The Bergstrands lived in this parish from 1853 at the latest, first at Dalkarlsbo. Karl left for Oregon in 1890.</p>
+<ul class="people"><li><a href="index.html#p44"><i class="seal" data-seal="44"></i><span><b>Erik Bengtsson Bergstrand</b>Farm laborer, here by 1853</span></a></li><li><a href="index.html#p45"><i class="seal" data-seal="45"></i><span><b>Stina Andersdotter</b>Born here in 1821, died here in 1863</span></a></li><li><a href="index.html#p22"><i class="seal" data-seal="22"></i><span><b>Karl Fredrik Bergstrand</b>Their son, born here in 1857</span></a></li></ul>
+<h2>Their stories</h2><ul class="more"><li><a href="index.html#erik-bergstrand">How Bengtson became Bergstrand</a></li></ul>
+</main>
+<nav aria-label="Other towns"><a href="doonbought.html" style="view-transition-name:town-doonbought">Doonbought</a><a href="norwich.html" style="view-transition-name:town-norwich">Norwich</a><a href="acton.html" style="view-transition-name:town-acton">Acton</a><a href="lancaster.html" style="view-transition-name:town-lancaster">Lancaster</a><a href="reedville.html" style="view-transition-name:town-reedville">Reedville</a></nav>
+<script src="art/stars.js"></script>
+<script src="art/sky-math.js"></script>
+<script src="art/scenes.js"></script>
+<script>
+{
+const k='hedemora',[name,lat,lon]=ART.towns[k],{moon}=ART.skyAt(ART.tonight(lon),lat,lon);
+document.querySelector('#sky-line').textContent+=` The moon is ${moon.name}, ${Math.round(moon.lit*100)}% lit, and it is ${moon.alt>0?'up':'below the horizon'}.`;
+try{localStorage.town=k}catch{}                           // the front page then shows this town's sky too
+ART.stamp(document);
+}
+</script>
+</body>
+</html>

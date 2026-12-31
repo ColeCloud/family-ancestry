@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lancaster, Pennsylvania · Cloud and Mooney family tree</title>
+<meta name="description" content="Who in the Cloud and Mooney families lived in Lancaster, Pennsylvania, and tonight’s sky above it.">
+<meta name="theme-color" content="#141a44">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="place.css">
+</head>
+<body class="moon">
+<header id="place-sky" data-art="art/place-sky.js"><canvas data-scene="place-sky" data-town="lancaster" aria-hidden="true"></canvas>
+<a class="back" href="index.html#map">Back to the map</a>
+<h1 style="view-transition-name:town-lancaster">Lancaster</h1><p>Pennsylvania</p></header>
+<main>
+<p class="sky" id="sky-line">The stars above are the ones over Lancaster at nine this evening.</p>
+<p class="lead">The Kurtz and Rock families were born, married and buried here. Farther back, Michael Pfautz farmed near Lititz.</p>
+<ul class="people"><li><a href="index.html#p36"><i class="seal" data-seal="36"></i><span><b>Daniel Kurtz</b>1824–1908</span></a></li><li><a href="index.html#p37"><i class="seal" data-seal="37"></i><span><b>Anna Elizabeth Stoner</b>1827–1920</span></a></li><li><a href="index.html#p38"><i class="seal" data-seal="38"></i><span><b>Allen Rock</b>Born here in 1835</span></a></li><li><a href="index.html#p18"><i class="seal" data-seal="18"></i><span><b>Rev. Daniel S. Kurtz</b>1860–1924</span></a></li><li><a href="index.html#p19"><i class="seal" data-seal="19"></i><span><b>Lydia Schriver Rock</b>1861–1925</span></a></li><li><a href="index.html#p8"><i class="seal" data-seal="8"></i><span><b>Dr. Edward Samuel Mooney Jr.</b>Married here on 20 August 1924</span></a></li><li><a href="index.html#p9"><i class="seal" data-seal="9"></i><span><b>Mary Elizabeth Kurtz</b>Married here on 20 August 1924</span></a></li></ul>
+<h2>Their stories</h2><ul class="more"><li><a href="index.html#michael-pfautz">Michael Pfautz, elder of the Conestoga Brethren</a></li></ul>
+</main>
+<nav aria-label="Other towns"><a href="doonbought.html" style="view-transition-name:town-doonbought">Doonbought</a><a href="hedemora.html" style="view-transition-name:town-hedemora">Hedemora</a><a href="norwich.html" style="view-transition-name:town-norwich">Norwich</a><a href="acton.html" style="view-transition-name:town-acton">Acton</a><a href="reedville.html" style="view-transition-name:town-reedville">Reedville</a></nav>
+<script src="art/stars.js"></script>
+<script src="art/sky-math.js"></script>
+<script src="art/scenes.js"></script>
+<script>
+{
+const k='lancaster',[name,lat,lon]=ART.towns[k],{moon}=ART.skyAt(ART.tonight(lon),lat,lon);
+document.querySelector('#sky-line').textContent+=` The moon is ${moon.name}, ${Math.round(moon.lit*100)}% lit, and it is ${moon.alt>0?'up':'below the horizon'}.`;
+try{localStorage.town=k}catch{}                           // the front page then shows this town's sky too
+ART.stamp(document);
+}
+</script>
+</body>
+</html>

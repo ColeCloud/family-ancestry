@@ -42,9 +42,9 @@ const ROUNDS={
  records:['ink-seals','wax-seals','seal-line','crossed-out','two-places','stone-rubbing'],
 };
 const view=location.hash.slice(1) in ROUNDS||location.hash==='#vault'?location.hash.slice(1):'spine';
-const VAULT_FILES=['noise','stage','curl-flow','space-colonize','l-system','circuit-route','orbital-lobes','contour-march','truchet-weave',
+const VAULT_FILES=['noise','stage','shader','curl-flow','space-colonize','l-system','circuit-route','orbital-lobes','contour-march','truchet-weave',
  'phyllotaxis','reaction-diffusion','voronoi-glass','ink-edge','hatch-strokes','paper-grain','scallop-cut','clifford-dust','harmonograph',
- 'growth-rings','differential-growth','chladni','seismograph','plate-frame','seal'];
+ 'growth-rings','differential-growth','chladni','seismograph','plate-frame','seal','poisson-disc','atkinson'];
 const load=src=>new Promise((ok,no)=>document.head.append(Object.assign(document.createElement('script'),{src,async:false,onload:ok,onerror:()=>no(Error('missing '+src))})));
 Promise.all([...VAULT_FILES.map(f=>`art-vault/${f}.js`),'lab/lab.js',...(view==='vault'?['lab/vault-demos.js']:ROUNDS[view].map(f=>`lab/sketches/${f}.js`))].map(load))
  .then(()=>document.fonts.ready).then(()=>LAB.start(view,Object.keys(ROUNDS).slice(0,Object.keys(ROUNDS).indexOf(view)).reduce((n,k)=>n+ROUNDS[k].length,1)));

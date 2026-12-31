@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Acton, Massachusetts · Cloud and Mooney family tree</title>
+<meta name="description" content="Who in the Cloud and Mooney families lived in Acton, Massachusetts, and tonight’s sky above it.">
+<meta name="theme-color" content="#141a44">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="place.css">
+</head>
+<body class="cloud">
+<header id="place-sky" data-art="art/place-sky.js"><canvas data-scene="place-sky" data-town="acton" aria-hidden="true"></canvas>
+<a class="back" href="index.html#map">Back to the map</a>
+<h1 style="view-transition-name:town-acton">Acton</h1><p>Massachusetts</p></header>
+<main>
+<p class="sky" id="sky-line">The stars above are the ones over Acton at nine this evening.</p>
+<p class="lead">Winthrop Conant and Sophia Wetherbee were both born here, and so was their daughter Nellie.</p>
+<ul class="people"><li><a href="index.html#p50"><i class="seal" data-seal="50"></i><span><b>Winthrop Faulkner Conant</b>Born here in 1814</span></a></li><li><a href="index.html#p51"><i class="seal" data-seal="51"></i><span><b>Sophia Wetherbee</b>Born here in 1817</span></a></li><li><a href="index.html#p25"><i class="seal" data-seal="25"></i><span><b>Nellie Maria Conant</b>Born here in 1857</span></a></li></ul>
+<h2>Their stories</h2><ul class="more"><li><a href="index.html#cousins">Capt. Isaac Davis, who led the Acton minutemen</a></li></ul>
+</main>
+<nav aria-label="Other towns"><a href="doonbought.html" style="view-transition-name:town-doonbought">Doonbought</a><a href="hedemora.html" style="view-transition-name:town-hedemora">Hedemora</a><a href="norwich.html" style="view-transition-name:town-norwich">Norwich</a><a href="lancaster.html" style="view-transition-name:town-lancaster">Lancaster</a><a href="reedville.html" style="view-transition-name:town-reedville">Reedville</a></nav>
+<script src="art/stars.js"></script>
+<script src="art/sky-math.js"></script>
+<script src="art/scenes.js"></script>
+<script>
+{
+const k='acton',[name,lat,lon]=ART.towns[k],{moon}=ART.skyAt(ART.tonight(lon),lat,lon);
+document.querySelector('#sky-line').textContent+=` The moon is ${moon.name}, ${Math.round(moon.lit*100)}% lit, and it is ${moon.alt>0?'up':'below the horizon'}.`;
+try{localStorage.town=k}catch{}                           // the front page then shows this town's sky too
+ART.stamp(document);
+}
+</script>
+</body>
+</html>

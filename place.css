@@ -1,0 +1,25 @@
+/* the six town pages */
+@font-face{font-family:Abril;src:url(fonts/abril-fatface.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;src:url(fonts/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Alegreya;src:url(fonts/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--gl:max(5vw,18px,env(safe-area-inset-left,0px));--gr:max(5vw,18px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f6edcf;color:#141a44;font:17px/1.5 Alegreya,"Gill Sans",sans-serif;-webkit-text-size-adjust:100%}
+body.cloud{background:#6fbfea}
+a{color:inherit;text-underline-offset:.18em}a:focus-visible{outline:3px solid #d7371f;outline-offset:3px}
+header{position:relative;height:clamp(400px,68svh,680px);background:#141a44;color:#f6edcf;padding:0 var(--gr) 0 var(--gl);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:22px}
+header canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header>:not(canvas){position:relative}
+.back{position:absolute!important;top:max(8px,env(safe-area-inset-top));padding-block:10px}
+h1{font:400 clamp(48px,13vw,120px)/.95 Abril,Didot,Georgia,serif;margin:0;width:max-content;max-width:100%}
+header p{margin:6px 0 0;font-size:19px}
+main{padding:clamp(24px,4vw,52px) var(--gr) 40px var(--gl);max-width:1000px}
+main p{margin:0 0 14px;max-width:36em}.lead{font-size:21px;line-height:1.4}
+ul{list-style:none;margin:0;padding:0}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px 32px;margin-block:22px}
+.people a{display:flex;gap:16px;align-items:center;padding-block:8px;text-decoration:none}.people a:hover b{text-decoration:underline}
+.people b{display:block;font:400 21px/1.15 Abril,Georgia,serif}
+.seal{display:block;flex:none;width:72px;height:72px}
+h2{font:400 28px/1.1 Abril,Georgia,serif;margin:26px 0 6px}.more a{display:inline-block;padding-block:10px}
+nav{background:#0d4a69;color:#f6edcf;padding:26px var(--gr) 40px var(--gl);display:flex;flex-wrap:wrap;gap:10px}
+nav a{min-height:44px;padding:9px 18px;border:2px solid;border-radius:22px;text-decoration:none;font:400 19px/1.2 Abril,Georgia,serif}
